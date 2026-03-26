@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>홍길동 | 개발자 포트폴리오</title>
+
+  <!-- Google Fonts: Noto Sans KR + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+          colors: {
+            primary: {
+              50:  '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              300: '#93c5fd',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+            },
+          },
+          animation: {
+            'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+            'fade-in':    'fadeIn 0.6s ease-out forwards',
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- 커스텀 스타일 -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="bg-white dark:bg-gray-950 text-gray-800 dark:text-gray-100 font-sans transition-colors duration-300">
+
+  <!-- ===== 네비게이션 바 ===== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- 로고 / 이름 -->
+        <a href="#hero" class="text-xl font-bold text-primary-600 dark:text-primary-400 tracking-tight">
+          &lt;홍길동 /&gt;
+        </a>
+
+        <!-- 데스크탑 메뉴 -->
+        <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+          <li><a href="#about"      class="nav-link">소개</a></li>
+          <li><a href="#skills"     class="nav-link">기술</a></li>
+          <li><a href="#experience" class="nav-link">경력</a></li>
+          <li><a href="#projects"   class="nav-link">프로젝트</a></li>
+          <li><a href="#education"  class="nav-link">학력</a></li>
+          <li><a href="#contact"    class="nav-link">연락처</a></li>
+        </ul>
+
+        <!-- 우측 아이콘 -->
+        <div class="flex items-center gap-3">
+          <!-- 다크모드 토글 -->
+          <button id="theme-toggle" aria-label="다크모드 토글"
+            class="w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+            <i id="theme-icon" class="fa-solid fa-moon text-gray-600 dark:text-gray-300"></i>
+          </button>
+          <!-- 햄버거 (모바일) -->
+          <button id="menu-toggle" aria-label="메뉴 열기"
+            class="md:hidden w-9 h-9 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+            <i class="fa-solid fa-bars text-gray-600 dark:text-gray-300"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800">
+      <ul class="flex flex-col px-4 py-3 gap-3 text-sm font-medium">
+        <li><a href="#about"      class="mobile-nav-link">소개</a></li>
+        <li><a href="#skills"     class="mobile-nav-link">기술</a></li>
+        <li><a href="#experience" class="mobile-nav-link">경력</a></li>
+        <li><a href="#projects"   class="mobile-nav-link">프로젝트</a></li>
+        <li><a href="#education"  class="mobile-nav-link">학력</a></li>
+        <li><a href="#contact"    class="mobile-nav-link">연락처</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ===== 히어로 섹션 ===== -->
+  <section id="hero" class="min-h-screen flex items-center justify-center pt-16 px-4">
+    <div class="text-center max-w-3xl mx-auto">
+      <!-- 프로필 이미지 -->
+      <div class="w-32 h-32 mx-auto mb-6 rounded-full overflow-hidden ring-4 ring-primary-500/30 bg-gray-200 dark:bg-gray-700 flex items-center justify-center">
+        <img src="assets/images/profile.jpg" alt="프로필 사진"
+          class="w-full h-full object-cover"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+        <i class="fa-solid fa-user text-4xl text-gray-400 hidden items-center justify-center w-full h-full"></i>
+      </div>
+
+      <!-- 텍스트 -->
+      <p class="text-primary-600 dark:text-primary-400 font-semibold text-sm tracking-widest uppercase mb-2">안녕하세요</p>
+      <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 leading-tight">
+        홍길동입니다
+      </h1>
+      <p class="text-xl sm:text-2xl text-gray-500 dark:text-gray-400 font-medium mb-4">
+        <span class="text-primary-600 dark:text-primary-400">Frontend Developer</span> &amp; UI/UX 엔지니어
+      </p>
+      <p class="text-gray-500 dark:text-gray-400 text-base sm:text-lg mb-8 max-w-xl mx-auto leading-relaxed">
+        사용자 경험을 최우선으로 생각하며, 깔끔한 코드와 아름다운 인터페이스를 만드는 개발자입니다.
+      </p>
+
+      <!-- CTA 버튼 -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+        <a href="#contact"
+          class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-full font-semibold transition-colors shadow-lg shadow-primary-500/25">
+          연락하기 <i class="fa-solid fa-paper-plane ml-2"></i>
+        </a>
+        <a href="assets/resume.pdf" download
+          class="px-6 py-3 border border-gray-300 dark:border-gray-600 hover:border-primary-500 dark:hover:border-primary-400 rounded-full font-semibold transition-colors">
+          이력서 다운로드 <i class="fa-solid fa-download ml-2"></i>
+        </a>
+      </div>
+
+      <!-- SNS 링크 -->
+      <div class="flex items-center justify-center gap-4">
+        <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          class="sns-icon-btn">
+          <i class="fa-brands fa-github"></i>
+        </a>
+        <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+          class="sns-icon-btn">
+          <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+        <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+          class="sns-icon-btn">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://twitter.com/username" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"
+          class="sns-icon-btn">
+          <i class="fa-brands fa-x-twitter"></i>
+        </a>
+        <a href="mailto:hello@example.com" aria-label="이메일"
+          class="sns-icon-btn">
+          <i class="fa-solid fa-envelope"></i>
+        </a>
+      </div>
+
+      <!-- 스크롤 유도 화살표 -->
+      <div class="mt-16 animate-bounce">
+        <a href="#about" class="text-gray-400 hover:text-primary-500 transition-colors">
+          <i class="fa-solid fa-chevron-down text-2xl"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT 섹션 ===== -->
+  <section id="about" class="py-20 px-4 bg-gray-50 dark:bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-title">소개</h2>
+      <p class="section-subtitle">저에 대해 조금 더 알아보세요</p>
+
+      <div class="mt-12 grid md:grid-cols-2 gap-12 items-center">
+        <!-- 프로필 이미지 (대형) -->
+        <div class="flex justify-center">
+          <div class="relative w-72 h-72 rounded-2xl overflow-hidden shadow-2xl bg-gray-200 dark:bg-gray-700">
+            <img src="assets/images/about.jpg" alt="소개 사진"
+              class="w-full h-full object-cover"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden w-full h-full items-center justify-center">
+              <i class="fa-solid fa-user text-6xl text-gray-400"></i>
+            </div>
+            <!-- 데코레이션 -->
+            <div class="absolute -bottom-4 -right-4 w-24 h-24 bg-primary-500 rounded-2xl -z-10"></div>
+          </div>
+        </div>
+
+        <!-- 텍스트 -->
+        <div class="space-y-5">
+          <h3 class="text-2xl font-bold">안녕하세요, 홍길동입니다!</h3>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            5년 경력의 프론트엔드 개발자로, 사용자 중심의 웹 애플리케이션 개발에 열정을 가지고 있습니다.
+            React, Vue.js를 중심으로 다양한 프로젝트를 진행해왔으며, UX/UI 개선을 통해 비즈니스 성과를 높이는 것을 좋아합니다.
+          </p>
+          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
+            코드 품질과 팀 협업을 중시하며, 지속적인 학습과 성장을 통해 더 나은 개발자가 되기 위해 노력하고 있습니다.
+          </p>
+
+          <!-- 정보 그리드 -->
+          <div class="grid grid-cols-2 gap-4 pt-4">
+            <div class="info-chip"><i class="fa-solid fa-location-dot text-primary-500 mr-2"></i>서울, 대한민국</div>
+            <div class="info-chip"><i class="fa-solid fa-briefcase text-primary-500 mr-2"></i>경력 5년</div>
+            <div class="info-chip"><i class="fa-solid fa-graduation-cap text-primary-500 mr-2"></i>컴퓨터공학 학사</div>
+            <div class="info-chip"><i class="fa-solid fa-language text-primary-500 mr-2"></i>한국어, 영어</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS 섹션 ===== -->
+  <section id="skills" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-title">기술 스택</h2>
+      <p class="section-subtitle">사용 가능한 기술과 도구들입니다</p>
+
+      <div class="mt-12 grid md:grid-cols-2 gap-10">
+        <!-- 왼쪽: 프로그레스 바 -->
+        <div class="space-y-5" id="skills-progress">
+          <div class="skill-item">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">HTML / CSS</span>
+              <span class="text-primary-600 dark:text-primary-400 text-sm font-semibold">95%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="95"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">JavaScript / TypeScript</span>
+              <span class="text-primary-600 dark:text-primary-400 text-sm font-semibold">90%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="90"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">React / Next.js</span>
+              <span class="text-primary-600 dark:text-primary-400 text-sm font-semibold">88%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="88"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">Vue.js / Nuxt.js</span>
+              <span class="text-primary-600 dark:text-primary-400 text-sm font-semibold">80%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="80"></div>
+            </div>
+          </div>
+          <div class="skill-item">
+            <div class="flex justify-between mb-1">
+              <span class="font-medium">Node.js / Express</span>
+              <span class="text-primary-600 dark:text-primary-400 text-sm font-semibold">70%</span>
+            </div>
+            <div class="skill-bar-track">
+              <div class="skill-bar-fill" data-width="70"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 오른쪽: 기술 아이콘 뱃지 -->
+        <div>
+          <h3 class="text-lg font-semibold mb-4 text-gray-700 dark:text-gray-300">도구 및 기타</h3>
+          <div class="flex flex-wrap gap-3">
+            <span class="tech-badge"><i class="fa-brands fa-git-alt text-orange-500 mr-1"></i>Git</span>
+            <span class="tech-badge"><i class="fa-brands fa-docker text-blue-500 mr-1"></i>Docker</span>
+            <span class="tech-badge"><i class="fa-brands fa-figma text-purple-500 mr-1"></i>Figma</span>
+            <span class="tech-badge"><i class="fa-brands fa-aws text-yellow-500 mr-1"></i>AWS</span>
+            <span class="tech-badge"><i class="fa-solid fa-database text-green-500 mr-1"></i>MySQL</span>
+            <span class="tech-badge"><i class="fa-solid fa-database text-green-700 mr-1"></i>MongoDB</span>
+            <span class="tech-badge"><i class="fa-solid fa-code text-pink-500 mr-1"></i>Tailwind CSS</span>
+            <span class="tech-badge"><i class="fa-solid fa-vial text-teal-500 mr-1"></i>Jest</span>
+            <span class="tech-badge"><i class="fa-brands fa-github text-gray-600 dark:text-gray-300 mr-1"></i>GitHub Actions</span>
+            <span class="tech-badge"><i class="fa-solid fa-wind text-sky-500 mr-1"></i>Vercel</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE 섹션 ===== -->
+  <section id="experience" class="py-20 px-4 bg-gray-50 dark:bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-title">경력</h2>
+      <p class="section-subtitle">함께한 팀과 역할들입니다</p>
+
+      <div class="mt-12 timeline">
+
+        <!-- 경력 아이템 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+              <h3 class="text-lg font-bold">시니어 프론트엔드 개발자</h3>
+              <span class="text-sm text-primary-600 dark:text-primary-400 font-medium mt-1 sm:mt-0">2022.03 — 현재</span>
+            </div>
+            <p class="text-gray-500 dark:text-gray-400 font-medium mb-3">
+              <i class="fa-solid fa-building mr-1"></i>(주)테크스타트업
+            </p>
+            <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>React + TypeScript 기반 SaaS 대시보드 개발 및 유지보수</li>
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>코어 웹 바이탈(LCP, CLS, FID) 최적화로 성능 40% 향상</li>
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>디자인 시스템 구축 및 Storybook 컴포넌트 문서화</li>
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>주니어 개발자 3명 멘토링 및 코드 리뷰 진행</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Tailwind</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 경력 아이템 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+              <h3 class="text-lg font-bold">프론트엔드 개발자</h3>
+              <span class="text-sm text-primary-600 dark:text-primary-400 font-medium mt-1 sm:mt-0">2020.06 — 2022.02</span>
+            </div>
+            <p class="text-gray-500 dark:text-gray-400 font-medium mb-3">
+              <i class="fa-solid fa-building mr-1"></i>(주)웹에이전시
+            </p>
+            <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>Vue.js / Nuxt.js 기반 기업 웹사이트 10여 개 개발</li>
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>반응형 UI 구현 및 크로스 브라우저 호환성 작업</li>
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>REST API 연동 및 상태 관리(Vuex) 아키텍처 설계</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag">Vue.js</span><span class="tag">Nuxt.js</span><span class="tag">JavaScript</span><span class="tag">SCSS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 경력 아이템 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-2">
+              <h3 class="text-lg font-bold">웹 개발 인턴</h3>
+              <span class="text-sm text-primary-600 dark:text-primary-400 font-medium mt-1 sm:mt-0">2019.07 — 2020.05</span>
+            </div>
+            <p class="text-gray-500 dark:text-gray-400 font-medium mb-3">
+              <i class="fa-solid fa-building mr-1"></i>IT 스타트업 인큐베이터
+            </p>
+            <ul class="space-y-1 text-sm text-gray-600 dark:text-gray-400">
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>HTML/CSS/JS로 랜딩 페이지 제작</li>
+              <li class="flex gap-2"><span class="text-primary-500 mt-0.5">▸</span>WordPress 기반 CMS 커스터마이징</li>
+            </ul>
+            <div class="flex flex-wrap gap-2 mt-4">
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS 섹션 ===== -->
+  <section id="projects" class="py-20 px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-title">프로젝트</h2>
+      <p class="section-subtitle">주요 작업물을 소개합니다</p>
+
+      <div class="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- 프로젝트 카드 1 -->
+        <div class="project-card">
+          <div class="project-thumb bg-gradient-to-br from-blue-500 to-indigo-600">
+            <i class="fa-solid fa-chart-line text-4xl text-white/80"></i>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="font-bold text-lg">SaaS 분석 대시보드</h3>
+              <span class="text-xs bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full font-medium">완료</span>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+              실시간 데이터 시각화 대시보드. React + D3.js 기반으로 복잡한 차트를 구현하고 성능을 최적화했습니다.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="tag-sm">React</span><span class="tag-sm">D3.js</span><span class="tag-sm">TypeScript</span>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="project-link"><i class="fa-brands fa-github mr-1"></i>GitHub</a>
+              <a href="#" class="project-link-demo"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Demo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 프로젝트 카드 2 -->
+        <div class="project-card">
+          <div class="project-thumb bg-gradient-to-br from-purple-500 to-pink-600">
+            <i class="fa-solid fa-cart-shopping text-4xl text-white/80"></i>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="font-bold text-lg">이커머스 플랫폼</h3>
+              <span class="text-xs bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-400 px-2 py-0.5 rounded-full font-medium">완료</span>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+              Next.js App Router 기반 풀스택 쇼핑몰. Stripe 결제 연동, 관리자 대시보드 포함.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="tag-sm">Next.js</span><span class="tag-sm">Prisma</span><span class="tag-sm">Stripe</span>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="project-link"><i class="fa-brands fa-github mr-1"></i>GitHub</a>
+              <a href="#" class="project-link-demo"><i class="fa-solid fa-arrow-up-right-from-square mr-1"></i>Demo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 프로젝트 카드 3 -->
+        <div class="project-card">
+          <div class="project-thumb bg-gradient-to-br from-teal-500 to-cyan-600">
+            <i class="fa-solid fa-comments text-4xl text-white/80"></i>
+          </div>
+          <div class="p-5">
+            <div class="flex items-start justify-between mb-2">
+              <h3 class="font-bold text-lg">실시간 채팅 앱</h3>
+              <span class="text-xs bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-400 px-2 py-0.5 rounded-full font-medium">진행 중</span>
+            </div>
+            <p class="text-sm text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
+              Socket.io + Vue.js 기반 실시간 채팅 서비스. 채널, DM, 이모지 반응 기능 구현.
+            </p>
+            <div class="flex flex-wrap gap-1.5 mb-4">
+              <span class="tag-sm">Vue.js</span><span class="tag-sm">Socket.io</span><span class="tag-sm">Node.js</span>
+            </div>
+            <div class="flex gap-3">
+              <a href="#" class="project-link"><i class="fa-brands fa-github mr-1"></i>GitHub</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EDUCATION 섹션 ===== -->
+  <section id="education" class="py-20 px-4 bg-gray-50 dark:bg-gray-900">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="section-title">학력</h2>
+      <p class="section-subtitle">교육 배경입니다</p>
+
+      <div class="mt-12 grid sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+
+        <!-- 학력 카드 1 -->
+        <div class="edu-card">
+          <div class="w-12 h-12 bg-primary-100 dark:bg-primary-900/40 rounded-xl flex items-center justify-center mb-4">
+            <i class="fa-solid fa-graduation-cap text-primary-600 dark:text-primary-400 text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-1">컴퓨터공학 학사</h3>
+          <p class="text-primary-600 dark:text-primary-400 font-medium text-sm mb-1">한국대학교</p>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">2015.03 — 2019.02</p>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mt-3">GPA: 3.8 / 4.5 · 졸업 논문: 웹 성능 최적화 기법 연구</p>
+        </div>
+
+        <!-- 학력 카드 2 -->
+        <div class="edu-card">
+          <div class="w-12 h-12 bg-purple-100 dark:bg-purple-900/40 rounded-xl flex items-center justify-center mb-4">
+            <i class="fa-solid fa-certificate text-purple-600 dark:text-purple-400 text-xl"></i>
+          </div>
+          <h3 class="font-bold text-lg mb-1">정보처리기사</h3>
+          <p class="text-purple-600 dark:text-purple-400 font-medium text-sm mb-1">한국산업인력공단</p>
+          <p class="text-gray-500 dark:text-gray-400 text-sm">2019.05 취득</p>
+          <p class="text-gray-600 dark:text-gray-400 text-sm mt-3">국가기술자격증</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT 섹션 ===== -->
+  <section id="contact" class="py-20 px-4">
+    <div class="max-w-3xl mx-auto text-center">
+      <h2 class="section-title">연락처</h2>
+      <p class="section-subtitle">함께 일하고 싶으시다면 언제든지 연락주세요</p>
+
+      <!-- SNS 링크 모음 -->
+      <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4 mb-12">
+        <a href="mailto:hello@example.com" class="contact-card">
+          <i class="fa-solid fa-envelope text-2xl text-red-500 mb-2"></i>
+          <span class="font-medium text-sm">이메일</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400 truncate w-full text-center">hello@example.com</span>
+        </a>
+        <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <i class="fa-brands fa-github text-2xl text-gray-800 dark:text-gray-200 mb-2"></i>
+          <span class="font-medium text-sm">GitHub</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400">@username</span>
+        </a>
+        <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <i class="fa-brands fa-linkedin text-2xl text-blue-600 mb-2"></i>
+          <span class="font-medium text-sm">LinkedIn</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400">in/username</span>
+        </a>
+        <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" class="contact-card">
+          <i class="fa-brands fa-instagram text-2xl text-pink-500 mb-2"></i>
+          <span class="font-medium text-sm">Instagram</span>
+          <span class="text-xs text-gray-500 dark:text-gray-400">@username</span>
+        </a>
+      </div>
+
+      <!-- 간단한 메시지 폼 -->
+      <div class="bg-gray-50 dark:bg-gray-900 rounded-2xl p-6 sm:p-8 text-left">
+        <h3 class="text-xl font-bold mb-6">메시지 보내기</h3>
+        <form id="contact-form" class="space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="form-label">이름</label>
+              <input type="text" placeholder="홍길동" class="form-input" />
+            </div>
+            <div>
+              <label class="form-label">이메일</label>
+              <input type="email" placeholder="hong@example.com" class="form-input" />
+            </div>
+          </div>
+          <div>
+            <label class="form-label">제목</label>
+            <input type="text" placeholder="협업 제안드립니다" class="form-input" />
+          </div>
+          <div>
+            <label class="form-label">메시지</label>
+            <textarea rows="5" placeholder="내용을 입력해주세요..." class="form-input resize-none"></textarea>
+          </div>
+          <button type="submit"
+            class="w-full py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-xl font-semibold transition-colors shadow-lg shadow-primary-500/20">
+            보내기 <i class="fa-solid fa-paper-plane ml-2"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 푸터 ===== -->
+  <footer class="py-8 px-4 bg-gray-50 dark:bg-gray-900 border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        &copy; 2025 홍길동. All rights reserved.
+      </p>
+
+      <!-- 푸터 SNS 링크 -->
+      <div class="flex items-center gap-3">
+        <a href="https://github.com/username" target="_blank" rel="noopener noreferrer" aria-label="GitHub"
+          class="footer-sns"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/username" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"
+          class="footer-sns"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="https://instagram.com/username" target="_blank" rel="noopener noreferrer" aria-label="Instagram"
+          class="footer-sns"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://twitter.com/username" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X"
+          class="footer-sns"><i class="fa-brands fa-x-twitter"></i></a>
+        <a href="mailto:hello@example.com" aria-label="이메일"
+          class="footer-sns"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+
+      <p class="text-xs text-gray-400 dark:text-gray-500">
+        Built with <span class="text-red-500">♥</span> using HTML, Tailwind CSS &amp; Vanilla JS
+      </p>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>

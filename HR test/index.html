@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Atelier — HR Portal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary-fixed": "#dbe1ff",
+        "surface-container-high": "#e7e8e9",
+        "surface-tint": "#0053db",
+        "on-primary-container": "#497cff",
+        "primary-container": "#00174b",
+        "secondary-fixed": "#dae2fd",
+        "secondary": "#565e74",
+        "on-secondary-fixed-variant": "#3f465c",
+        "secondary-container": "#dae2fd",
+        "on-primary-fixed": "#00174b",
+        "on-primary": "#ffffff",
+        "surface-container-highest": "#e1e3e4",
+        "on-tertiary-fixed": "#002113",
+        "surface-container-low": "#f3f4f5",
+        "on-secondary-fixed": "#131b2e",
+        "secondary-fixed-dim": "#bec6e0",
+        "on-tertiary-fixed-variant": "#005236",
+        "surface-variant": "#e1e3e4",
+        "error": "#ba1a1a",
+        "outline": "#76777d",
+        "inverse-primary": "#b4c5ff",
+        "surface": "#f8f9fa",
+        "surface-container-lowest": "#ffffff",
+        "tertiary-fixed-dim": "#4edea3",
+        "primary-fixed-dim": "#b4c5ff",
+        "surface-bright": "#f8f9fa",
+        "tertiary-container": "#002113",
+        "error-container": "#ffdad6",
+        "primary": "#000000",
+        "outline-variant": "#c6c6cd",
+        "on-secondary-container": "#5c647a",
+        "tertiary-fixed": "#6ffbbe",
+        "inverse-surface": "#2e3132",
+        "tertiary": "#000000",
+        "on-primary-fixed-variant": "#003ea8",
+        "inverse-on-surface": "#f0f1f2",
+        "surface-container": "#edeeef",
+        "on-error-container": "#93000a",
+        "background": "#f8f9fa",
+        "on-surface": "#191c1d",
+        "on-secondary": "#ffffff",
+        "on-tertiary": "#ffffff",
+        "surface-dim": "#d9dadb",
+        "on-background": "#191c1d",
+        "on-tertiary-container": "#009668",
+        "on-error": "#ffffff",
+        "on-surface-variant": "#45464d"
+      },
+      fontFamily: {
+        "headline": ["Manrope"],
+        "body": ["Inter"],
+        "label": ["Inter"]
+      },
+      borderRadius: {"DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem"},
+    },
+  },
+}
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+  .filled { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+  body { font-family: 'Inter', sans-serif; }
+  h1, h2, h3, h4 { font-family: 'Manrope', sans-serif; }
+
+  /* Page transitions */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* Modal */
+  .modal-backdrop { display: none; }
+  .modal-backdrop.open { display: flex; }
+
+  /* Dropdown */
+  .dropdown-menu { display: none; }
+  .dropdown-menu.open { display: block; }
+
+  /* Progress bar animation */
+  @keyframes growBar {
+    from { width: 0%; }
+    to { width: var(--target-width); }
+  }
+  .progress-bar {
+    animation: growBar 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Timeline pulse */
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 1; }
+    100% { transform: scale(2); opacity: 0; }
+  }
+  .pulse-ring::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 9999px;
+    border: 2px solid #009668;
+    animation: pulse-ring 2s ease-out infinite;
+  }
+
+  /* Notification badge */
+  .notif-dot { animation: none; }
+
+  /* Toast */
+  #toast {
+    transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    transform: translateY(100px);
+    opacity: 0;
+  }
+  #toast.show {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Carousel */
+  .carousel-track {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Search highlight */
+  .search-highlight { background: #6ffbbe; border-radius: 2px; }
+
+  /* Timecard input */
+  input[type="time"]::-webkit-calendar-picker-indicator { opacity: 0.5; cursor: pointer; }
+
+  /* Clock animation */
+  @keyframes clockTick {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .clock-hand-second { transform-origin: center; animation: clockTick 60s linear infinite; }
+</style>
+</head>
+<body class="bg-surface text-on-surface">
+
+<!-- ============================================================
+     SIDEBAR
+     ============================================================ -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-100 flex flex-col gap-4 p-6 z-50">
+  <div class="mb-8 flex items-center gap-3">
+    <div class="w-10 h-10 bg-primary flex items-center justify-center rounded-lg">
+      <span class="material-symbols-outlined text-white">architecture</span>
+    </div>
+    <div>
+      <h1 class="text-lg font-bold text-slate-900 tracking-tight leading-none">The Atelier</h1>
+      <p class="text-[10px] font-medium tracking-widest uppercase text-slate-500">HR Portal</p>
+    </div>
+  </div>
+
+  <nav class="flex-grow space-y-1" id="sidebar-nav">
+    <a class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer font-bold bg-white shadow-sm text-slate-900" data-page="dashboard">
+      <span class="material-symbols-outlined filled">dashboard</span>
+      <span class="text-sm font-medium tracking-wide uppercase">Dashboard</span>
+    </a>
+    <a class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer text-slate-500 hover:text-slate-700 hover:bg-white/60" data-page="employees">
+      <span class="material-symbols-outlined">group</span>
+      <span class="text-sm font-medium tracking-wide uppercase">Employees</span>
+    </a>
+    <a class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer text-slate-500 hover:text-slate-700 hover:bg-white/60" data-page="time">
+      <span class="material-symbols-outlined">schedule</span>
+      <span class="text-sm font-medium tracking-wide uppercase">Time &amp; Attendance</span>
+    </a>
+    <a class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer text-slate-500 hover:text-slate-700 hover:bg-white/60" data-page="documents">
+      <span class="material-symbols-outlined">description</span>
+      <span class="text-sm font-medium tracking-wide uppercase">Documents</span>
+    </a>
+    <a class="nav-link flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 cursor-pointer text-slate-500 hover:text-slate-700 hover:bg-white/60" data-page="community">
+      <span class="material-symbols-outlined">forum</span>
+      <span class="text-sm font-medium tracking-wide uppercase">Community</span>
+    </a>
+  </nav>
+
+  <div class="mt-auto space-y-1 pt-6 border-t border-slate-200/50">
+    <button id="btn-new-request" class="w-full bg-primary text-white py-3 rounded-lg font-bold text-sm tracking-wide uppercase mb-4 active:scale-95 transition-transform hover:bg-slate-800">
+      New Request
+    </button>
+    <a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-700 hover:bg-white/60 rounded-lg transition-all duration-200 cursor-pointer" data-page="settings">
+      <span class="material-symbols-outlined">settings</span>
+      <span class="text-sm font-medium tracking-wide uppercase">Settings</span>
+    </a>
+    <a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-700 hover:bg-white/60 rounded-lg transition-all duration-200 cursor-pointer" onclick="showToast('Support ticket submitted.')">
+      <span class="material-symbols-outlined">help</span>
+      <span class="text-sm font-medium tracking-wide uppercase">Support</span>
+    </a>
+  </div>
+</aside>
+
+<!-- ============================================================
+     MAIN WRAPPER
+     ============================================================ -->
+<div class="ml-64 min-h-screen flex flex-col">
+
+  <!-- TOP NAV -->
+  <header class="w-full sticky top-0 z-40 bg-slate-50 border-b border-slate-200/20 flex justify-between items-center px-8 py-3">
+    <div class="flex items-center flex-1 max-w-xl">
+      <div class="relative w-full">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+        <input id="global-search" class="w-full bg-surface-container-highest border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-on-tertiary-container transition-all outline-none" placeholder="Search the intranet..." type="text"/>
+        <div id="search-results" class="dropdown-menu absolute top-full mt-1 left-0 right-0 bg-white rounded-xl shadow-lg border border-outline-variant/20 overflow-hidden z-50">
+          <div id="search-results-list" class="py-2 max-h-64 overflow-y-auto"></div>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-4 ml-8">
+      <!-- Notifications -->
+      <div class="relative">
+        <button id="btn-notif" class="p-2 rounded-full hover:bg-slate-200/50 transition-colors relative">
+          <span class="material-symbols-outlined text-slate-600">notifications</span>
+          <span id="notif-badge" class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-slate-50"></span>
+        </button>
+        <div id="notif-dropdown" class="dropdown-menu absolute right-0 top-full mt-2 w-80 bg-white rounded-xl shadow-lg border border-outline-variant/20 overflow-hidden z-50">
+          <div class="px-4 py-3 border-b border-outline-variant/10 flex items-center justify-between">
+            <span class="text-sm font-bold">Notifications</span>
+            <button onclick="markAllRead()" class="text-[10px] font-bold uppercase tracking-wider text-on-primary-container hover:underline">Mark all read</button>
+          </div>
+          <div class="divide-y divide-outline-variant/10">
+            <div class="notif-item px-4 py-3 hover:bg-surface-container-low cursor-pointer flex gap-3 items-start bg-blue-50/30">
+              <span class="material-symbols-outlined text-on-primary-container text-[18px] mt-0.5">event</span>
+              <div>
+                <p class="text-xs font-semibold text-on-surface">Architects' Day is in 7 days</p>
+                <p class="text-[10px] text-on-surface-variant mt-0.5">Plan ahead — office closes at 3pm.</p>
+              </div>
+            </div>
+            <div class="notif-item px-4 py-3 hover:bg-surface-container-low cursor-pointer flex gap-3 items-start bg-blue-50/30">
+              <span class="material-symbols-outlined text-on-tertiary-container text-[18px] mt-0.5">description</span>
+              <div>
+                <p class="text-xs font-semibold text-on-surface">Employee Handbook updated</p>
+                <p class="text-[10px] text-on-surface-variant mt-0.5">New parental leave policy effective Jan 1.</p>
+              </div>
+            </div>
+            <div class="notif-item px-4 py-3 hover:bg-surface-container-low cursor-pointer flex gap-3 items-start">
+              <span class="material-symbols-outlined text-on-surface-variant text-[18px] mt-0.5">person_add</span>
+              <div>
+                <p class="text-xs font-semibold text-on-surface">4 new colleagues joined this month</p>
+                <p class="text-[10px] text-on-surface-variant mt-0.5">Say hello to Elena, Marcus, Sara, and David.</p>
+              </div>
+            </div>
+          </div>
+          <div class="px-4 py-2 bg-surface-container-low text-center">
+            <button class="text-[10px] font-bold uppercase tracking-widest text-on-primary-container hover:underline" onclick="switchPage('community')">View all activity</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Apps -->
+      <div class="relative">
+        <button id="btn-apps" class="p-2 rounded-full hover:bg-slate-200/50 transition-colors">
+          <span class="material-symbols-outlined text-slate-600">apps</span>
+        </button>
+        <div id="apps-dropdown" class="dropdown-menu absolute right-0 top-full mt-2 w-64 bg-white rounded-xl shadow-lg border border-outline-variant/20 overflow-hidden z-50">
+          <div class="p-4 grid grid-cols-3 gap-3">
+            <button class="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-surface-container-low transition-colors" onclick="switchPage('employees')">
+              <span class="material-symbols-outlined text-on-primary-container">group</span>
+              <span class="text-[10px] font-medium text-on-surface-variant">Directory</span>
+            </button>
+            <button class="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-surface-container-low transition-colors" onclick="switchPage('time')">
+              <span class="material-symbols-outlined text-on-primary-container">schedule</span>
+              <span class="text-[10px] font-medium text-on-surface-variant">Timesheet</span>
+            </button>
+            <button class="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-surface-container-low transition-colors" onclick="switchPage('documents')">
+              <span class="material-symbols-outlined text-on-primary-container">folder</span>
+              <span class="text-[10px] font-medium text-on-surface-variant">Docs</span>
+            </button>
+            <button class="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-surface-container-low transition-colors" onclick="openModal('modal-timecard')">
+              <span class="material-symbols-outlined text-on-tertiary-container">edit_calendar</span>
+              <span class="text-[10px] font-medium text-on-surface-variant">Timecard</span>
+            </button>
+            <button class="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-surface-container-low transition-colors" onclick="switchPage('community')">
+              <span class="material-symbols-outlined text-on-primary-container">forum</span>
+              <span class="text-[10px] font-medium text-on-surface-variant">Community</span>
+            </button>
+            <button class="flex flex-col items-center gap-1.5 p-2 rounded-lg hover:bg-surface-container-low transition-colors" onclick="openModal('modal-pto')">
+              <span class="material-symbols-outlined text-on-primary-container">beach_access</span>
+              <span class="text-[10px] font-medium text-on-surface-variant">PTO</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+
+      <div class="flex items-center gap-3 pl-2">
+        <div class="text-right hidden sm:block">
+          <p class="text-xs font-bold text-slate-900 leading-none">Alexander Wright</p>
+          <p class="text-[10px] text-slate-500 uppercase tracking-tighter">Lead Architect</p>
+        </div>
+        <button onclick="switchPage('profile')" class="focus:outline-none">
+          <img alt="Alexander Wright" class="w-10 h-10 rounded-lg object-cover ring-2 ring-white hover:ring-on-primary-container transition-all" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6sbB67Opl51WpEaEQTRK4ml3vBBR9IlUbHe2Iz4rFgJGD1ZcsZBrdOg5GJQ2v0Jw56NmGOm1ENAJVqqtasW6BqoLRQZtCO3GDVBdWWTAZvc5_nMX22z8A7hFMfPpCLM3bjBRihwrtd1drLCHetLyzQZz1Z2QmSDY6Y_CB7sqUsvOEo5DYXxyJP1WRtegcybW0ojUYQDPtlnLho6wM0CuO-uX9OlDU1kesWNOWNYT91ujtrwjGTLg7jDPISop51WeuVCwQgIzkABRz"/>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       PAGE: DASHBOARD
+       ============================================================ -->
+  <main id="page-dashboard" class="page active p-8 max-w-7xl mx-auto w-full space-y-8">
+
+    <!-- Welcome Header -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-1">Welcome Back, Alexander</h2>
+        <p class="text-on-surface-variant font-medium flex items-center gap-2 text-sm">
+          <span class="material-symbols-outlined text-sm">calendar_today</span>
+          <span id="today-date">Friday, October 24th, 2023</span>
+          — <span class="text-on-tertiary-container font-semibold">The office is at 60% capacity today.</span>
+        </p>
+      </div>
+      <div class="flex gap-2">
+        <button id="btn-clock" onclick="toggleClock()" class="px-4 py-2 bg-surface-container-highest text-on-surface text-sm font-semibold rounded-lg hover:bg-surface-variant transition-colors">
+          Clock Out
+        </button>
+        <button onclick="openModal('modal-timecard')" class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg active:scale-95 transition-transform hover:bg-slate-800">
+          Enter Timecard
+        </button>
+      </div>
+    </section>
+
+    <!-- Quick Info Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <!-- PTO -->
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] cursor-pointer hover:shadow-md transition-shadow" onclick="openModal('modal-pto')">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">PTO Balance</span>
+          <span class="material-symbols-outlined text-on-primary-container">beach_access</span>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="pto-days" class="text-4xl font-extrabold text-on-surface tracking-tighter">12</span>
+          <span class="text-on-surface-variant font-medium">Days remaining</span>
+        </div>
+        <div class="mt-4 h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+          <div class="h-full bg-on-primary-container progress-bar rounded-full" style="--target-width: 60%"></div>
+        </div>
+        <p class="text-[10px] text-on-surface-variant mt-2">Click to request time off</p>
+      </div>
+
+      <!-- Holiday -->
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)]">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">Upcoming Holiday</span>
+          <span class="material-symbols-outlined text-on-tertiary-container">event</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="text-xl font-bold text-on-surface">Architects' Day</span>
+          <span class="text-on-surface-variant font-medium text-sm">Friday, Nov 1st (Full Day)</span>
+        </div>
+        <div class="mt-4 flex items-center gap-2">
+          <span class="px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed text-[10px] font-bold rounded uppercase">In 7 Days</span>
+        </div>
+      </div>
+
+      <!-- Team Status -->
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.05)] cursor-pointer hover:shadow-md transition-shadow" onclick="switchPage('employees')">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container">Team Status</span>
+          <span class="material-symbols-outlined text-slate-500">groups</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="flex -space-x-2">
+            <img alt="team" class="w-8 h-8 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAz-BsvTIj6Jr237cjrue0g1hkb_aIJEm9SQJmJWOyX5J8vzApQTIjo49yNrHlz_CQJY405piWyi48trELznNNff25siBB-a1gO5F6TuP9dNdZqz8uLpFWWRSv_krKobKB0706mNGgCz967R4mathJbphylyI9lfsZqKyAjSPxmX-lS2pXU_tX0wwazFIboc_vjhV40Kzjv9UyDyZJGZhBeQ3TRYzYIq3cGTBvJuJDK9licI9GNPm3D-WPOGtDJvM058PTneMfj4F7Z"/>
+            <img alt="team" class="w-8 h-8 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFm01URVTyiGSv8ML0-TzzKaEnaF7YvzSKDEojf-4eFSRU3oe5sCWUS8hLETYrAYb6ZDZ2LANDaB28cg1MFbtoFzZhQNiFD59Woc5iW__oq9-F8S5-snM86c9Mdz5IzXubiShwOAlruMuSLnLpPnJxovTjBEs1Ig1TbMJXz0nYGrx2mBmDbFwIfLqDEZQXs4MTCOyEhT1J0YBAIlTlTpPxrB2auRdx54eKWkdeJ4o4Sp730S5PhPMQ3U89aQmWHWF-o5Zb-NtKJlO1"/>
+            <img alt="team" class="w-8 h-8 rounded-full border-2 border-white object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZMLNHldvQ7cCnNEWk1T318j7ovgBj_S1vZmhe1sFlIPoJxcJb41afYJJJe0s7cQz-RdA-yv4c7LGH0rzwbdXclJ1PjZ1PCQTq2UAQ8oitGLb5PRdlxJ_5wS-yCGVamBXt8ELYyp72U7vl2i7dNpAZ79ToqW_ZxR1vab1o9NseFjTqXmmnNKgUzXcoKYJO99Y7dYwDpgWtsX_3nhCNvOABtpuQW2CRSBpX_IAFHCf44l1wDqNxlOSTFTvC0gmT3E91nLOSA5tatqTd"/>
+          </div>
+          <span class="text-sm font-semibold text-on-surface">3 in office today</span>
+        </div>
+        <div class="mt-4 text-xs text-on-surface-variant">5 members currently working remotely.</div>
+      </div>
+    </section>
+
+    <!-- Main Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <!-- Left: Announcements + New Joiners -->
+      <div class="lg:col-span-8 space-y-8">
+
+        <!-- Announcements -->
+        <div class="bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10">
+          <div class="flex items-center justify-between mb-8">
+            <h3 class="text-2xl font-bold tracking-tight">Recent Announcements</h3>
+            <button class="text-xs font-bold uppercase tracking-widest text-on-primary-container hover:underline" onclick="switchPage('community')">View All</button>
+          </div>
+          <div class="space-y-6" id="announcements-list">
+            <!-- Items rendered by JS -->
+          </div>
+        </div>
+
+        <!-- New Joiners -->
+        <div>
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="text-2xl font-bold tracking-tight">New To The Atelier</h3>
+            <div class="flex gap-2">
+              <button id="carousel-prev" class="p-1 rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined text-sm">chevron_left</span>
+              </button>
+              <button id="carousel-next" class="p-1 rounded-full border border-outline-variant hover:bg-surface-container-high transition-colors">
+                <span class="material-symbols-outlined text-sm">chevron_right</span>
+              </button>
+            </div>
+          </div>
+          <div class="overflow-hidden">
+            <div id="carousel-track" class="carousel-track flex gap-4">
+              <!-- Cards rendered by JS -->
+            </div>
+          </div>
+          <div class="flex gap-1.5 mt-4 justify-center" id="carousel-dots"></div>
+        </div>
+      </div>
+
+      <!-- Right: Timeline + Goals -->
+      <div class="lg:col-span-4 space-y-8">
+
+        <!-- Daily Timeline -->
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 overflow-hidden">
+          <div class="p-6 bg-surface-container-high border-b border-outline-variant/20 flex items-center justify-between">
+            <h3 class="text-sm font-extrabold uppercase tracking-widest text-on-surface">Daily Timeline</h3>
+            <span id="timeline-date" class="text-[10px] font-bold text-on-surface-variant">OCT 24</span>
+          </div>
+          <div class="p-6 space-y-8 relative">
+            <div class="absolute left-[39px] top-6 bottom-6 w-[1px] bg-outline-variant/30"></div>
+            <div id="timeline-items" class="space-y-8"></div>
+          </div>
+          <div class="p-4 bg-surface-container-low text-center">
+            <button class="text-[10px] font-bold uppercase tracking-widest text-on-primary-container hover:underline" onclick="switchPage('time')">Full Schedule</button>
+          </div>
+        </div>
+
+        <!-- Q4 Goals -->
+        <div class="bg-primary text-white rounded-xl p-6 shadow-xl relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 opacity-10 pointer-events-none">
+            <svg class="w-full h-full text-white fill-current" viewBox="0 0 100 100">
+              <path d="M0 100 L50 0 L100 100 Z" opacity="0.5"></path>
+              <path d="M20 100 L50 40 L80 100 Z"></path>
+            </svg>
+          </div>
+          <h3 class="text-lg font-bold mb-1">Q4 Goals Progress</h3>
+          <p class="text-xs text-primary-fixed-dim mb-6">Your personal drafting efficiency is up 12%</p>
+          <div class="space-y-4" id="goals-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       PAGE: EMPLOYEES
+       ============================================================ -->
+  <main id="page-employees" class="page p-8 max-w-7xl mx-auto w-full space-y-8">
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-1">Employee Directory</h2>
+        <p class="text-on-surface-variant text-sm">24 employees across 6 departments</p>
+      </div>
+      <button onclick="openModal('modal-new-employee')" class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg active:scale-95 transition-transform hover:bg-slate-800 flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">person_add</span> Add Employee
+      </button>
+    </section>
+
+    <!-- Filter bar -->
+    <div class="flex gap-3 flex-wrap">
+      <button class="dept-filter active-filter px-4 py-2 bg-primary text-white text-xs font-bold rounded-lg uppercase tracking-wide transition-all" data-dept="all">All Departments</button>
+      <button class="dept-filter px-4 py-2 bg-surface-container-high text-on-surface-variant text-xs font-bold rounded-lg uppercase tracking-wide hover:bg-surface-variant transition-all" data-dept="Architecture">Architecture</button>
+      <button class="dept-filter px-4 py-2 bg-surface-container-high text-on-surface-variant text-xs font-bold rounded-lg uppercase tracking-wide hover:bg-surface-variant transition-all" data-dept="Engineering">Engineering</button>
+      <button class="dept-filter px-4 py-2 bg-surface-container-high text-on-surface-variant text-xs font-bold rounded-lg uppercase tracking-wide hover:bg-surface-variant transition-all" data-dept="Interior Design">Interior</button>
+      <button class="dept-filter px-4 py-2 bg-surface-container-high text-on-surface-variant text-xs font-bold rounded-lg uppercase tracking-wide hover:bg-surface-variant transition-all" data-dept="Operations">Operations</button>
+    </div>
+
+    <!-- Employee grid -->
+    <div id="employee-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"></div>
+  </main>
+
+  <!-- ============================================================
+       PAGE: TIME & ATTENDANCE
+       ============================================================ -->
+  <main id="page-time" class="page p-8 max-w-7xl mx-auto w-full space-y-8">
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-1">Time &amp; Attendance</h2>
+        <p class="text-on-surface-variant text-sm">Current week: Oct 21 – Oct 25, 2023</p>
+      </div>
+      <button onclick="openModal('modal-timecard')" class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg active:scale-95 transition-transform hover:bg-slate-800 flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">edit_calendar</span> Enter Timecard
+      </button>
+    </section>
+
+    <!-- Clock status -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container mb-3">Current Status</p>
+        <div class="flex items-center gap-3">
+          <div id="time-status-dot" class="w-3 h-3 rounded-full bg-on-tertiary-container"></div>
+          <span id="time-status-label" class="text-lg font-bold">Clocked In</span>
+        </div>
+        <p class="text-sm text-on-surface-variant mt-2">Since 09:00 AM today</p>
+        <button id="btn-clock-time" onclick="toggleClock()" class="mt-4 w-full py-2 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-slate-800 transition-colors">Clock Out</button>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container mb-3">Hours This Week</p>
+        <div class="flex items-baseline gap-2">
+          <span class="text-4xl font-extrabold tracking-tighter">32.5</span>
+          <span class="text-on-surface-variant">/ 40 hrs</span>
+        </div>
+        <div class="mt-4 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+          <div class="h-full bg-on-primary-container progress-bar rounded-full" style="--target-width: 81%"></div>
+        </div>
+      </div>
+      <div class="bg-surface-container-lowest p-6 rounded-xl border border-outline-variant/10">
+        <p class="text-[10px] font-bold uppercase tracking-widest text-on-secondary-container mb-3">Overtime This Month</p>
+        <div class="flex items-baseline gap-2">
+          <span class="text-4xl font-extrabold tracking-tighter">4.0</span>
+          <span class="text-on-surface-variant">hrs</span>
+        </div>
+        <p class="text-xs text-on-tertiary-container mt-4 font-semibold">↑ 2h from last month</p>
+      </div>
+    </div>
+
+    <!-- Weekly timesheet table -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 overflow-hidden">
+      <div class="p-6 bg-surface-container-high border-b border-outline-variant/20">
+        <h3 class="text-sm font-extrabold uppercase tracking-widest">Weekly Timesheet</h3>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="bg-surface-container-high/50">
+              <th class="text-left px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Day</th>
+              <th class="text-left px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Clock In</th>
+              <th class="text-left px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Clock Out</th>
+              <th class="text-left px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Break</th>
+              <th class="text-right px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Total</th>
+              <th class="text-right px-6 py-3 text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">Status</th>
+            </tr>
+          </thead>
+          <tbody id="timesheet-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Schedule -->
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 overflow-hidden">
+      <div class="p-6 bg-surface-container-high border-b border-outline-variant/20 flex items-center justify-between">
+        <h3 class="text-sm font-extrabold uppercase tracking-widest">Full Week Schedule</h3>
+        <span class="text-[10px] font-bold text-on-surface-variant">OCT 21–25, 2023</span>
+      </div>
+      <div class="divide-y divide-outline-variant/10" id="full-schedule"></div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       PAGE: DOCUMENTS
+       ============================================================ -->
+  <main id="page-documents" class="page p-8 max-w-7xl mx-auto w-full space-y-8">
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-1">Documents</h2>
+        <p class="text-on-surface-variant text-sm">All company policies, forms, and resources</p>
+      </div>
+      <div class="relative max-w-xs w-full">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[18px]">search</span>
+        <input id="doc-search" class="w-full bg-surface-container-highest border-none rounded-lg pl-10 pr-4 py-2 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container" placeholder="Search documents..." oninput="filterDocs(this.value)"/>
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="doc-categories"></div>
+  </main>
+
+  <!-- ============================================================
+       PAGE: COMMUNITY
+       ============================================================ -->
+  <main id="page-community" class="page p-8 max-w-7xl mx-auto w-full space-y-8">
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-1">Community</h2>
+        <p class="text-on-surface-variant text-sm">Company announcements and team updates</p>
+      </div>
+      <button onclick="openModal('modal-post')" class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-lg active:scale-95 transition-transform hover:bg-slate-800 flex items-center gap-2">
+        <span class="material-symbols-outlined text-sm">edit</span> New Post
+      </button>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Feed -->
+      <div class="lg:col-span-8 space-y-4" id="community-feed"></div>
+      <!-- Sidebar -->
+      <div class="lg:col-span-4 space-y-6">
+        <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 overflow-hidden">
+          <div class="p-4 bg-surface-container-high border-b border-outline-variant/20">
+            <h3 class="text-sm font-extrabold uppercase tracking-widest">Channels</h3>
+          </div>
+          <div class="p-4 space-y-1" id="channels-list"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       PAGE: PROFILE
+       ============================================================ -->
+  <main id="page-profile" class="page p-8 max-w-4xl mx-auto w-full space-y-8">
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 overflow-hidden">
+      <div class="h-32 bg-gradient-to-r from-primary to-primary-container"></div>
+      <div class="px-8 pb-8">
+        <div class="flex items-end gap-6 -mt-12 mb-6">
+          <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6sbB67Opl51WpEaEQTRK4ml3vBBR9IlUbHe2Iz4rFgJGD1ZcsZBrdOg5GJQ2v0Jw56NmGOm1ENAJVqqtasW6BqoLRQZtCO3GDVBdWWTAZvc5_nMX22z8A7hFMfPpCLM3bjBRihwrtd1drLCHetLyzQZz1Z2QmSDY6Y_CB7sqUsvOEo5DYXxyJP1WRtegcybW0ojUYQDPtlnLho6wM0CuO-uX9OlDU1kesWNOWNYT91ujtrwjGTLg7jDPISop51WeuVCwQgIzkABRz" class="w-24 h-24 rounded-xl border-4 border-white object-cover shadow-lg" alt="Alexander Wright"/>
+          <div class="pb-2">
+            <h2 class="text-3xl font-extrabold">Alexander Wright</h2>
+            <p class="text-on-surface-variant text-sm">Lead Architect · Architecture Department</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+          <div class="bg-surface-container-low rounded-lg p-4 text-center">
+            <p class="text-2xl font-extrabold text-on-surface">12</p>
+            <p class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">PTO Days</p>
+          </div>
+          <div class="bg-surface-container-low rounded-lg p-4 text-center">
+            <p class="text-2xl font-extrabold text-on-surface">7</p>
+            <p class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Years</p>
+          </div>
+          <div class="bg-surface-container-low rounded-lg p-4 text-center">
+            <p class="text-2xl font-extrabold text-on-surface">14</p>
+            <p class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Projects</p>
+          </div>
+          <div class="bg-surface-container-low rounded-lg p-4 text-center">
+            <p class="text-2xl font-extrabold text-on-tertiary-container">80%</p>
+            <p class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">Goals</p>
+          </div>
+        </div>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3">Contact</h4>
+            <div class="space-y-2 text-sm">
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">mail</span> a.wright@theatelier.co</div>
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">phone</span> +1 (212) 555-0142</div>
+              <div class="flex items-center gap-2"><span class="material-symbols-outlined text-[16px] text-on-surface-variant">location_on</span> New York Office, Floor 12</div>
+            </div>
+          </div>
+          <div>
+            <h4 class="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-3">Manager</h4>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold text-sm">MC</div>
+              <div>
+                <p class="text-sm font-semibold">Marcus Chen</p>
+                <p class="text-[10px] text-on-surface-variant uppercase tracking-wider">Senior Partner</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ============================================================
+       PAGE: SETTINGS
+       ============================================================ -->
+  <main id="page-settings" class="page p-8 max-w-3xl mx-auto w-full space-y-8">
+    <h2 class="text-4xl font-extrabold tracking-tight">Settings</h2>
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 divide-y divide-outline-variant/10">
+      <div class="p-6 flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-sm">Dark Mode</p>
+          <p class="text-xs text-on-surface-variant mt-0.5">Switch between light and dark themes</p>
+        </div>
+        <button id="dark-mode-toggle" onclick="toggleDarkMode()" class="relative w-12 h-6 rounded-full bg-surface-container-high transition-colors">
+          <span class="absolute left-1 top-1 w-4 h-4 rounded-full bg-white shadow transition-transform" id="dark-toggle-knob"></span>
+        </button>
+      </div>
+      <div class="p-6 flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-sm">Email Notifications</p>
+          <p class="text-xs text-on-surface-variant mt-0.5">Receive HR updates via email</p>
+        </div>
+        <button onclick="this.classList.toggle('bg-on-tertiary-container'); this.classList.toggle('bg-surface-container-high'); this.querySelector('span').classList.toggle('translate-x-6'); showToast('Notification preference saved.')" class="relative w-12 h-6 rounded-full bg-on-tertiary-container transition-colors">
+          <span class="absolute left-1 top-1 w-4 h-4 rounded-full bg-white shadow transition-transform translate-x-6"></span>
+        </button>
+      </div>
+      <div class="p-6 flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-sm">Language</p>
+          <p class="text-xs text-on-surface-variant mt-0.5">Interface language</p>
+        </div>
+        <select class="text-sm bg-surface-container-high border-none rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-on-tertiary-container outline-none">
+          <option>English (US)</option>
+          <option>한국어</option>
+          <option>日本語</option>
+          <option>Español</option>
+        </select>
+      </div>
+      <div class="p-6 flex items-center justify-between">
+        <div>
+          <p class="font-semibold text-sm">Time Zone</p>
+          <p class="text-xs text-on-surface-variant mt-0.5">Used for scheduling and attendance</p>
+        </div>
+        <select class="text-sm bg-surface-container-high border-none rounded-lg px-3 py-1.5 focus:ring-2 focus:ring-on-tertiary-container outline-none">
+          <option>UTC-5 (Eastern)</option>
+          <option>UTC-8 (Pacific)</option>
+          <option>UTC+9 (Seoul)</option>
+          <option>UTC+0 (London)</option>
+        </select>
+      </div>
+    </div>
+  </main>
+
+</div><!-- end main wrapper -->
+
+<!-- ============================================================
+     MODALS
+     ============================================================ -->
+
+<!-- Timecard Modal -->
+<div id="modal-timecard" class="modal-backdrop fixed inset-0 bg-black/40 z-[100] items-center justify-center p-4">
+  <div class="bg-white rounded-xl w-full max-w-md shadow-2xl">
+    <div class="p-6 border-b border-outline-variant/10 flex items-center justify-between">
+      <h3 class="text-lg font-bold">Enter Timecard</h3>
+      <button onclick="closeModal('modal-timecard')" class="p-1 hover:bg-surface-container-high rounded-lg transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <form class="p-6 space-y-4" onsubmit="submitTimecard(event)">
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Date</label>
+        <input type="date" value="2023-10-24" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container"/>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Clock In</label>
+          <input type="time" value="09:00" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container"/>
+        </div>
+        <div>
+          <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Clock Out</label>
+          <input type="time" value="18:00" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container"/>
+        </div>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Break Duration</label>
+        <select class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container">
+          <option>30 minutes</option>
+          <option>45 minutes</option>
+          <option selected>1 hour</option>
+          <option>No break</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Notes (optional)</label>
+        <textarea class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container resize-none" rows="2" placeholder="Client meeting, overtime, etc."></textarea>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="closeModal('modal-timecard')" class="flex-1 py-2.5 bg-surface-container-highest text-on-surface text-sm font-semibold rounded-lg hover:bg-surface-variant transition-colors">Cancel</button>
+        <button type="submit" class="flex-1 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-slate-800 active:scale-95 transition-all">Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- PTO Request Modal -->
+<div id="modal-pto" class="modal-backdrop fixed inset-0 bg-black/40 z-[100] items-center justify-center p-4">
+  <div class="bg-white rounded-xl w-full max-w-md shadow-2xl">
+    <div class="p-6 border-b border-outline-variant/10 flex items-center justify-between">
+      <h3 class="text-lg font-bold">Request Time Off</h3>
+      <button onclick="closeModal('modal-pto')" class="p-1 hover:bg-surface-container-high rounded-lg transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <form class="p-6 space-y-4" onsubmit="submitPTO(event)">
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Leave Type</label>
+        <select class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container">
+          <option>Vacation (PTO)</option>
+          <option>Sick Leave</option>
+          <option>Personal Day</option>
+          <option>Bereavement</option>
+          <option>Parental Leave</option>
+        </select>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Start Date</label>
+          <input type="date" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container"/>
+        </div>
+        <div>
+          <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">End Date</label>
+          <input type="date" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container"/>
+        </div>
+      </div>
+      <div class="bg-surface-container-low rounded-lg p-3 flex items-center justify-between">
+        <span class="text-xs text-on-surface-variant">Available balance</span>
+        <span class="text-sm font-bold text-on-tertiary-container">12 days</span>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Reason</label>
+        <textarea class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container resize-none" rows="2" placeholder="Brief description..."></textarea>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="closeModal('modal-pto')" class="flex-1 py-2.5 bg-surface-container-highest text-on-surface text-sm font-semibold rounded-lg hover:bg-surface-variant transition-colors">Cancel</button>
+        <button type="submit" class="flex-1 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-slate-800 active:scale-95 transition-all">Submit Request</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- New Request Modal -->
+<div id="modal-new-request" class="modal-backdrop fixed inset-0 bg-black/40 z-[100] items-center justify-center p-4">
+  <div class="bg-white rounded-xl w-full max-w-md shadow-2xl">
+    <div class="p-6 border-b border-outline-variant/10 flex items-center justify-between">
+      <h3 class="text-lg font-bold">New Request</h3>
+      <button onclick="closeModal('modal-new-request')" class="p-1 hover:bg-surface-container-high rounded-lg transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <div class="p-6 grid grid-cols-2 gap-3">
+      <button onclick="closeModal('modal-new-request'); openModal('modal-pto')" class="p-4 rounded-xl border-2 border-outline-variant/20 hover:border-on-primary-container hover:bg-surface-container-low transition-all text-left">
+        <span class="material-symbols-outlined text-on-primary-container block mb-2">beach_access</span>
+        <p class="text-sm font-bold">Time Off</p>
+        <p class="text-[10px] text-on-surface-variant mt-0.5">PTO, sick, personal</p>
+      </button>
+      <button onclick="closeModal('modal-new-request'); openModal('modal-timecard')" class="p-4 rounded-xl border-2 border-outline-variant/20 hover:border-on-primary-container hover:bg-surface-container-low transition-all text-left">
+        <span class="material-symbols-outlined text-on-primary-container block mb-2">edit_calendar</span>
+        <p class="text-sm font-bold">Timecard</p>
+        <p class="text-[10px] text-on-surface-variant mt-0.5">Log or edit hours</p>
+      </button>
+      <button onclick="closeModal('modal-new-request'); showToast('Expense form opening soon.')" class="p-4 rounded-xl border-2 border-outline-variant/20 hover:border-on-primary-container hover:bg-surface-container-low transition-all text-left">
+        <span class="material-symbols-outlined text-on-primary-container block mb-2">receipt_long</span>
+        <p class="text-sm font-bold">Expense</p>
+        <p class="text-[10px] text-on-surface-variant mt-0.5">Submit reimbursement</p>
+      </button>
+      <button onclick="closeModal('modal-new-request'); showToast('IT request submitted.')" class="p-4 rounded-xl border-2 border-outline-variant/20 hover:border-on-primary-container hover:bg-surface-container-low transition-all text-left">
+        <span class="material-symbols-outlined text-on-primary-container block mb-2">computer</span>
+        <p class="text-sm font-bold">IT Request</p>
+        <p class="text-[10px] text-on-surface-variant mt-0.5">Equipment, access</p>
+      </button>
+      <button onclick="closeModal('modal-new-request'); showToast('HR ticket created.')" class="p-4 rounded-xl border-2 border-outline-variant/20 hover:border-on-primary-container hover:bg-surface-container-low transition-all text-left">
+        <span class="material-symbols-outlined text-on-primary-container block mb-2">support_agent</span>
+        <p class="text-sm font-bold">HR Ticket</p>
+        <p class="text-[10px] text-on-surface-variant mt-0.5">Questions, concerns</p>
+      </button>
+      <button onclick="closeModal('modal-new-request'); showToast('Document request submitted.')" class="p-4 rounded-xl border-2 border-outline-variant/20 hover:border-on-primary-container hover:bg-surface-container-low transition-all text-left">
+        <span class="material-symbols-outlined text-on-primary-container block mb-2">folder_open</span>
+        <p class="text-sm font-bold">Document</p>
+        <p class="text-[10px] text-on-surface-variant mt-0.5">Letters, certificates</p>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- New Post Modal -->
+<div id="modal-post" class="modal-backdrop fixed inset-0 bg-black/40 z-[100] items-center justify-center p-4">
+  <div class="bg-white rounded-xl w-full max-w-lg shadow-2xl">
+    <div class="p-6 border-b border-outline-variant/10 flex items-center justify-between">
+      <h3 class="text-lg font-bold">New Post</h3>
+      <button onclick="closeModal('modal-post')" class="p-1 hover:bg-surface-container-high rounded-lg transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <form class="p-6 space-y-4" onsubmit="submitPost(event)">
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Channel</label>
+        <select class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container">
+          <option>General</option>
+          <option>Design Excellence</option>
+          <option>HR Update</option>
+          <option>Events</option>
+          <option>Project Updates</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Title</label>
+        <input id="post-title" type="text" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container" placeholder="Announcement title..."/>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Content</label>
+        <textarea id="post-content" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container resize-none" rows="4" placeholder="Share an update with the team..."></textarea>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="closeModal('modal-post')" class="flex-1 py-2.5 bg-surface-container-highest text-on-surface text-sm font-semibold rounded-lg hover:bg-surface-variant transition-colors">Cancel</button>
+        <button type="submit" class="flex-1 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-slate-800 active:scale-95 transition-all">Publish</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- New Employee Modal -->
+<div id="modal-new-employee" class="modal-backdrop fixed inset-0 bg-black/40 z-[100] items-center justify-center p-4">
+  <div class="bg-white rounded-xl w-full max-w-md shadow-2xl">
+    <div class="p-6 border-b border-outline-variant/10 flex items-center justify-between">
+      <h3 class="text-lg font-bold">Add Employee</h3>
+      <button onclick="closeModal('modal-new-employee')" class="p-1 hover:bg-surface-container-high rounded-lg transition-colors">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    <form class="p-6 space-y-4" onsubmit="submitNewEmployee(event)">
+      <div class="grid grid-cols-2 gap-4">
+        <div>
+          <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">First Name</label>
+          <input id="emp-first" type="text" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container"/>
+        </div>
+        <div>
+          <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Last Name</label>
+          <input id="emp-last" type="text" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container"/>
+        </div>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Job Title</label>
+        <input id="emp-title" type="text" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container"/>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Department</label>
+        <select id="emp-dept" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container">
+          <option>Architecture</option>
+          <option>Engineering</option>
+          <option>Interior Design</option>
+          <option>Operations</option>
+        </select>
+      </div>
+      <div>
+        <label class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant block mb-1.5">Email</label>
+        <input id="emp-email" type="email" class="w-full bg-surface-container-highest rounded-lg px-4 py-2.5 text-sm outline-none focus:ring-2 focus:ring-on-tertiary-container" placeholder="name@theatelier.co"/>
+      </div>
+      <div class="flex gap-3 pt-2">
+        <button type="button" onclick="closeModal('modal-new-employee')" class="flex-1 py-2.5 bg-surface-container-highest text-on-surface text-sm font-semibold rounded-lg hover:bg-surface-variant transition-colors">Cancel</button>
+        <button type="submit" class="flex-1 py-2.5 bg-primary text-white text-sm font-semibold rounded-lg hover:bg-slate-800 active:scale-95 transition-all">Add Employee</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[200] bg-inverse-surface text-inverse-on-surface px-5 py-3 rounded-xl text-sm font-semibold shadow-xl flex items-center gap-2">
+  <span class="material-symbols-outlined text-[18px] text-tertiary-fixed">check_circle</span>
+  <span id="toast-text">Action complete.</span>
+</div>
+
+<!-- ============================================================
+     JAVASCRIPT
+     ============================================================ -->
+<script>
+// ===== DATA =====
+const announcements = [
+  { date: 'Oct', day: 22, tag: 'Design Excellence', tagColor: 'text-on-tertiary-container', title: 'Quarterly Design Review: New York Office Showcase', body: 'Join us this Thursday as the NY team presents their latest restoration project in Lower Manhattan. We\'ll be discussing material innovations and sustainable drafting techniques. Light refreshments provided.' },
+  { date: 'Oct', day: 18, tag: 'HR Update', tagColor: 'text-on-secondary-container', title: 'Updated Employee Handbook for 2024', body: 'The revised digital handbook is now available in the Documents portal. Key changes include updated flexible work hours and new parental leave extensions effective January 1st, 2024.' },
+  { date: 'Oct', day: 15, tag: 'Events', tagColor: 'text-on-primary-container', title: 'Team Building: Architecture Walk — Brooklyn', body: 'This Saturday at 10am, join us for a guided architecture walk through DUMBO and Brooklyn Heights. RSVP by Oct 19 to secure your spot.' },
+  { date: 'Oct', day: 10, tag: 'Project Update', tagColor: 'text-outline', title: 'Hudson Yards Phase 2 Kickoff', body: 'Phase 2 of the Hudson Yards commercial tower project officially begins Nov 1. Kick-off meeting scheduled in the War Room (Floor 14) — all senior architects required.' },
+];
+
+const employees = [
+  { name: 'Alexander Wright', title: 'Lead Architect', dept: 'Architecture', status: 'in-office', initials: 'AW', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA6sbB67Opl51WpEaEQTRK4ml3vBBR9IlUbHe2Iz4rFgJGD1ZcsZBrdOg5GJQ2v0Jw56NmGOm1ENAJVqqtasW6BqoLRQZtCO3GDVBdWWTAZvc5_nMX22z8A7hFMfPpCLM3bjBRihwrtd1drLCHetLyzQZz1Z2QmSDY6Y_CB7sqUsvOEo5DYXxyJP1WRtegcybW0ojUYQDPtlnLho6wM0CuO-uX9OlDU1kesWNOWNYT91ujtrwjGTLg7jDPISop51WeuVCwQgIzkABRz' },
+  { name: 'Marcus Chen', title: 'Senior Partner', dept: 'Architecture', status: 'in-office', initials: 'MC', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBSHg18XOuIEp8ljWonFfes6jWnSTtUWTxJ6wXhqgySjFuvAOPcVM_-8X_sLgdua0JFaWbuD6PhUk9g3ti07lnVodxtIhp07snJG6_6zufu-H9T8sH9EWDb55GtQyTIa_x0Bqd7UTBr3BFAIiKowhlqlECL7HwaR2RC_pL0skYcs8D3PnDiDspPPTMFq5ENcGKy69hSY2tnUFkps8zl5omtWkkdgNpSIA0rMbOdLJDG1xafWp_zMsiiztLVJOHjBSpL8jyOuFDhP91F' },
+  { name: 'Sara Blake', title: 'Interior Designer', dept: 'Interior Design', status: 'remote', initials: 'SB', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBAVySUA-chKKb-idenCCBY7JbHQDPtxq1miBvlk67bMleUw11kfjw7P_5OHNsQhLETYrAYb6ZDZ2LANDaB28cg1MFbtoFzZhQNiFD59Woc5iW__oq9-F8S5-snM86c9Mdz5IzXubiShwOAlruMuSLnLpPnJxovTjBEs1Ig1TbMJXz0nYGrx2mBmDbFwIfLqDEZQXs4MTCOyEhT1J0YBAIlTlTpPxrB2auRdx54eKWkdeJ4o4Sp730S5PhPMQ3U89aQmWHWF-o5Zb-NtKJlO1' },
+  { name: 'David Kim', title: 'Structural Eng.', dept: 'Engineering', status: 'remote', initials: 'DK', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDUDxFf44XuygLwdaMENuZ1GOJcYthauPEuWSBFBouSXKa4sENbthBf4UCUS0e9-1x8gv4YfiVhX517FrN47FTYPbqSviwJfR1xpSH1MHGQ4rWY8hTwLUwuOSYT2fI8jOZ78vz5M5UFuVuDYm3g2DfS9dnhu7Uiq0QmMUOGMyZESIE7ZCxXf5IGryns-sHMlLJWD6gE8QF85-LlvBkH5OyraTLgW0i1bB4-3F7l--JLneMeKUh9tc9S3k9OSH2tuj9riKa4BY0D41BV' },
+  { name: 'Elena Vance', title: 'BIM Specialist', dept: 'Architecture', status: 'in-office', initials: 'EV', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBb-W0aUAR34n_HbOozItgKw_cfQO_v98nkpjRaqUR6IrQ3VEK8qIRdFc8-knKcq4x2jnCp1_ZzbnagoyihL7IgkWU67UwaFjT09N8Z0q0SKXuLSoIcINseWqYKlnOI1jGNa4vF_Rqr5Y5qqaiuHi0ty6OGzzc4BGnRDV02Q8vf9Rd9xH_VCdwiv6CxtzTLsHGK96ExZAD4Mz-Khq820rl1mGYFP-E9zFHxDN9EZjVSKgTHdYrOuSCxMrBWgPW0gjGBdxeToB127E93' },
+  { name: 'James Park', title: 'Project Manager', dept: 'Operations', status: 'remote', initials: 'JP', img: null },
+  { name: 'Lena Torres', title: 'Associate Architect', dept: 'Architecture', status: 'remote', initials: 'LT', img: null },
+  { name: 'Robert Nguyen', title: 'Civil Engineer', dept: 'Engineering', status: 'in-office', initials: 'RN', img: null },
+  { name: 'Mia Johnson', title: 'Interior Designer', dept: 'Interior Design', status: 'remote', initials: 'MJ', img: null },
+  { name: 'Chris Evans', title: 'Operations Lead', dept: 'Operations', status: 'in-office', initials: 'CE', img: null },
+  { name: 'Aiko Tanaka', title: 'Draftsperson', dept: 'Architecture', status: 'remote', initials: 'AT', img: null },
+  { name: 'Sam Williams', title: 'MEP Engineer', dept: 'Engineering', status: 'in-office', initials: 'SW', img: null },
+];
+
+const newJoiners = [
+  { name: 'Elena Vance', title: 'BIM Specialist', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBb-W0aUAR34n_HbOozItgKw_cfQO_v98nkpjRaqUR6IrQ3VEK8qIRdFc8-knKcq4x2jnCp1_ZzbnagoyihL7IgkWU67UwaFjT09N8Z0q0SKXuLSoIcINseWqYKlnOI1jGNa4vF_Rqr5Y5qqaiuHi0ty6OGzzc4BGnRDV02Q8vf9Rd9xH_VCdwiv6CxtzTLsHGK96ExZAD4Mz-Khq820rl1mGYFP-E9zFHxDN9EZjVSKgTHdYrOuSCxMrBWgPW0gjGBdxeToB127E93' },
+  { name: 'Marcus Chen', title: 'Senior Partner', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBSHg18XOuIEp8ljWonFfes6jWnSTtUWTxJ6wXhqgySjFuvAOPcVM_-8X_sLgdua0JFaWbuD6PhUk9g3ti07lnVodxtIhp07snJG6_6zufu-H9T8sH9EWDb55GtQyTIa_x0Bqd7UTBr3BFAIiKowhlqlECL7HwaR2RC_pL0skYcs8D3PnDiDspPPTMFq5ENcGKy69hSY2tnUFkps8zl5omtWkkdgNpSIA0rMbOdLJDG1xafWp_zMsiiztLVJOHjBSpL8jyOuFDhP91F' },
+  { name: 'Sara Blake', title: 'Interior Design', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBAVySUA-chKKb-idenCCBY7JbHQDPtxq1miBvlk67bMleUw11kfjw7P_5OHNsQhLETYrAYb6ZDZ2LANDaB28cg1MFbtoFzZhQNiFD59Woc5iW__oq9-F8S5-snM86c9Mdz5IzXubiShwOAlruMuSLnLpPnJxovTjBEs1Ig1TbMJXz0nYGrx2mBmDbFwIfLqDEZQXs4MTCOyEhT1J0YBAIlTlTpPxrB2auRdx54eKWkdeJ4o4Sp730S5PhPMQ3U89aQmWHWF-o5Zb-NtKJlO1' },
+  { name: 'David Kim', title: 'Structural Eng.', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDUDxFf44XuygLwdaMENuZ1GOJcYthauPEuWSBFBouSXKa4sENbthBf4UCUS0e9-1x8gv4YfiVhX517FrN47FTYPbqSviwJfR1xpSH1MHGQ4rWY8hTwLUwuOSYT2fI8jOZ78vz5M5UFuVuDYm3g2DfS9dnhu7Uiq0QmMUOGMyZESIE7ZCxXf5IGryns-sHMlLJWD6gE8QF85-LlvBkH5OyraTLgW0i1bB4-3F7l--JLneMeKUh9tc9S3k9OSH2tuj9riKa4BY0D41BV' },
+  { name: 'James Park', title: 'Project Manager', img: null },
+  { name: 'Lena Torres', title: 'Associate Architect', img: null },
+];
+
+const timelineData = [
+  { status: 'active', label: 'Active Now', title: 'Morning Project Standup', sub: 'Conference Room B • 09:30 - 10:30' },
+  { status: 'upcoming', label: 'In 2 Hours', title: 'Client Concept Review', sub: 'Microsoft Teams • 13:00 - 14:30' },
+  { status: 'upcoming', label: 'Afternoon', title: 'Weekly Drafting Lab', sub: 'Main Hall • 15:30 - 17:00' },
+];
+
+const goalsData = [
+  { label: 'Certifications', pct: 80, color: 'bg-tertiary-fixed' },
+  { label: 'Project Milestones', pct: 45, color: 'bg-on-primary-container' },
+  { label: 'Training Hours', pct: 62, color: 'bg-primary-fixed' },
+];
+
+const weeklySchedule = [
+  { day: 'Monday', date: 'Oct 21', events: ['9:00 – All-Hands (Conf A)', '14:00 – Site Visit: Hudson Yards'] },
+  { day: 'Tuesday', date: 'Oct 22', events: ['10:00 – Design Review (NY Showcase)', '15:00 – 1:1 with Marcus'] },
+  { day: 'Wednesday', date: 'Oct 23', events: ['9:30 – Standup (Conf B)', 'Remote work day'] },
+  { day: 'Thursday', date: 'Oct 24', events: ['9:30 – Standup (Conf B)', '13:00 – Client Concept Review (Teams)', '15:30 – Drafting Lab'] },
+  { day: 'Friday', date: 'Oct 25', events: ['9:00 – Weekly Wrap-up', '12:00 – Team Lunch (Optional)'] },
+];
+
+const timesheetRows = [
+  { day: 'Monday', date: 'Oct 21', in: '09:02', out: '18:15', brk: '1h', total: '8.2', status: 'approved' },
+  { day: 'Tuesday', date: 'Oct 22', in: '08:55', out: '19:30', brk: '1h', total: '9.6', status: 'approved' },
+  { day: 'Wednesday', date: 'Oct 23', in: '09:10', out: '17:45', brk: '30m', total: '8.1', status: 'approved' },
+  { day: 'Thursday', date: 'Oct 24', in: '09:00', out: '—', brk: '—', total: '—', status: 'active' },
+  { day: 'Friday', date: 'Oct 25', in: '—', out: '—', brk: '—', total: '—', status: 'pending' },
+];
+
+const documents = [
+  { category: 'HR Policies', icon: 'gavel', color: 'text-on-primary-container', files: ['Employee Handbook 2024', 'Code of Conduct', 'Remote Work Policy', 'Expense Policy'] },
+  { category: 'Benefits', icon: 'favorite', color: 'text-error', files: ['Health Insurance Guide', 'Dental & Vision', 'PTO Policy', '401k Information'] },
+  { category: 'Onboarding', icon: 'waving_hand', color: 'text-on-tertiary-container', files: ['New Hire Checklist', 'IT Setup Guide', 'Office Map', 'Team Directory'] },
+  { category: 'Legal', icon: 'balance', color: 'text-on-surface-variant', files: ['NDA Template', 'IP Agreement', 'Employment Contract', 'Privacy Policy'] },
+  { category: 'Training', icon: 'school', color: 'text-on-primary-container', files: ['Safety Training', 'DEI Workshop Slides', 'AutoCAD Certification', 'Leadership Program'] },
+  { category: 'Forms', icon: 'assignment', color: 'text-on-secondary-container', files: ['PTO Request Form', 'Expense Form', 'Equipment Request', 'IT Support Ticket'] },
+];
+
+const communityPosts = [
+  { tag: 'Design Excellence', tagColor: 'text-on-tertiary-container', author: 'Marcus Chen', role: 'Senior Partner', initials: 'MC', date: 'Oct 22', title: 'Quarterly Design Review: NY Office Showcase', body: 'Join us this Thursday as the NY team presents their latest restoration project in Lower Manhattan. We\'ll be discussing material innovations and sustainable drafting techniques. Light refreshments will be provided. This is a must-attend for all senior architects.', likes: 14, comments: 5 },
+  { tag: 'HR Update', tagColor: 'text-on-secondary-container', author: 'HR Team', role: 'Human Resources', initials: 'HR', date: 'Oct 18', title: 'Updated Employee Handbook for 2024', body: 'The revised digital handbook is now available in the Documents portal. Key changes include updated flexible work hours and new parental leave extensions. Please review by November 1st.', likes: 23, comments: 8 },
+  { tag: 'Events', tagColor: 'text-on-primary-container', author: 'James Park', role: 'Project Manager', initials: 'JP', date: 'Oct 15', title: 'Team Building: Architecture Walk — Brooklyn', body: 'Saturday at 10am — guided architecture walk through DUMBO and Brooklyn Heights. RSVP below. Bring comfortable shoes! We\'ll grab lunch at Grimm Artisanal Ales afterwards.', likes: 31, comments: 12 },
+];
+
+const channels = [
+  { name: 'General', icon: 'tag', unread: 0 },
+  { name: 'Design Excellence', icon: 'brush', unread: 3 },
+  { name: 'HR Update', icon: 'badge', unread: 1 },
+  { name: 'Events', icon: 'celebration', unread: 2 },
+  { name: 'Project Updates', icon: 'engineering', unread: 0 },
+  { name: 'Random', icon: 'bolt', unread: 0 },
+];
+
+// ===== STATE =====
+let clockedIn = true;
+let carouselIndex = 0;
+const CARDS_PER_VIEW = 4;
+let currentDept = 'all';
+let postLikes = communityPosts.map(p => p.likes);
+
+// ===== NAVIGATION =====
+function switchPage(pageId) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + pageId);
+  if (target) target.classList.add('active');
+
+  // Sidebar active state
+  document.querySelectorAll('.nav-link').forEach(link => {
+    const isActive = link.dataset.page === pageId;
+    link.classList.toggle('font-bold', isActive);
+    link.classList.toggle('bg-white', isActive);
+    link.classList.toggle('shadow-sm', isActive);
+    link.classList.toggle('text-slate-900', isActive);
+    link.classList.toggle('text-slate-500', !isActive);
+    link.classList.toggle('hover:text-slate-700', !isActive);
+    link.classList.toggle('hover:bg-white/60', !isActive);
+  });
+
+  // Close dropdowns
+  closeAllDropdowns();
+
+  // Page-specific init
+  if (pageId === 'employees') renderEmployees(currentDept);
+  if (pageId === 'time') renderTimesheet();
+  if (pageId === 'community') renderCommunity();
+  if (pageId === 'documents') renderDocuments();
+}
+
+// Sidebar nav clicks
+document.querySelectorAll('.nav-link[data-page]').forEach(link => {
+  link.addEventListener('click', () => switchPage(link.dataset.page));
+});
+
+// ===== DROPDOWNS =====
+function closeAllDropdowns() {
+  document.getElementById('notif-dropdown').classList.remove('open');
+  document.getElementById('apps-dropdown').classList.remove('open');
+  document.getElementById('search-results').classList.remove('open');
+}
+
+document.getElementById('btn-notif').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const dd = document.getElementById('notif-dropdown');
+  const wasOpen = dd.classList.contains('open');
+  closeAllDropdowns();
+  if (!wasOpen) dd.classList.add('open');
+});
+
+document.getElementById('btn-apps').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const dd = document.getElementById('apps-dropdown');
+  const wasOpen = dd.classList.contains('open');
+  closeAllDropdowns();
+  if (!wasOpen) dd.classList.add('open');
+});
+
+document.addEventListener('click', closeAllDropdowns);
+
+// ===== NOTIFICATIONS =====
+function markAllRead() {
+  document.querySelectorAll('.notif-item').forEach(el => el.classList.remove('bg-blue-50/30'));
+  document.getElementById('notif-badge').style.display = 'none';
+  showToast('All notifications marked as read.');
+}
+
+// ===== CLOCK =====
+function toggleClock() {
+  clockedIn = !clockedIn;
+  const label = clockedIn ? 'Clock Out' : 'Clock In';
+  const statusLabel = clockedIn ? 'Clocked In' : 'Clocked Out';
+  const dotBg = clockedIn ? 'bg-on-tertiary-container' : 'bg-error';
+
+  document.getElementById('btn-clock').textContent = label;
+  const btnTime = document.getElementById('btn-clock-time');
+  if (btnTime) {
+    btnTime.textContent = label;
+    document.getElementById('time-status-label').textContent = statusLabel;
+    document.getElementById('time-status-dot').className = `w-3 h-3 rounded-full ${dotBg}`;
+  }
+  showToast(clockedIn ? 'Clocked in at ' + new Date().toLocaleTimeString() : 'Clocked out. Have a great evening!');
+}
+
+// ===== MODALS =====
+function openModal(id) {
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+}
+// Close on backdrop click
+document.querySelectorAll('.modal-backdrop').forEach(modal => {
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('open');
+  });
+});
+
+document.getElementById('btn-new-request').addEventListener('click', () => openModal('modal-new-request'));
+
+// ===== FORM SUBMISSIONS =====
+function submitTimecard(e) {
+  e.preventDefault();
+  closeModal('modal-timecard');
+  showToast('Timecard submitted for approval.');
+}
+function submitPTO(e) {
+  e.preventDefault();
+  closeModal('modal-pto');
+  const days = document.getElementById('pto-days');
+  if (days) { const n = parseInt(days.textContent); days.textContent = Math.max(0, n - 1); }
+  showToast('PTO request submitted. Awaiting manager approval.');
+}
+function submitPost(e) {
+  e.preventDefault();
+  const title = document.getElementById('post-title').value.trim();
+  const body = document.getElementById('post-content').value.trim();
+  if (!title || !body) { showToast('Please fill in all fields.'); return; }
+  communityPosts.unshift({ tag: 'General', tagColor: 'text-on-surface-variant', author: 'Alexander Wright', role: 'Lead Architect', initials: 'AW', date: 'Today', title, body, likes: 0, comments: 0 });
+  postLikes.unshift(0);
+  closeModal('modal-post');
+  document.getElementById('post-title').value = '';
+  document.getElementById('post-content').value = '';
+  renderCommunity();
+  showToast('Post published to community.');
+}
+function submitNewEmployee(e) {
+  e.preventDefault();
+  const first = document.getElementById('emp-first').value.trim();
+  const last = document.getElementById('emp-last').value.trim();
+  const title = document.getElementById('emp-title').value.trim();
+  const dept = document.getElementById('emp-dept').value;
+  if (!first || !last) { showToast('Please enter a name.'); return; }
+  employees.push({ name: first + ' ' + last, title, dept, status: 'remote', initials: (first[0]+last[0]).toUpperCase(), img: null });
+  closeModal('modal-new-employee');
+  renderEmployees(currentDept);
+  showToast(`${first} ${last} added to the directory.`);
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  clearTimeout(toastTimer);
+  document.getElementById('toast-text').textContent = msg;
+  document.getElementById('toast').classList.add('show');
+  toastTimer = setTimeout(() => document.getElementById('toast').classList.remove('show'), 3000);
+}
+
+// ===== CAROUSEL =====
+function renderCarousel() {
+  const track = document.getElementById('carousel-track');
+  const dotsEl = document.getElementById('carousel-dots');
+  track.innerHTML = '';
+  dotsEl.innerHTML = '';
+
+  newJoiners.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'flex-shrink-0 bg-surface-container-lowest p-4 rounded-xl text-center border border-outline-variant/10 hover:shadow-lg transition-all cursor-pointer';
+    card.style.width = 'calc(25% - 12px)';
+    card.innerHTML = p.img
+      ? `<img src="${p.img}" class="w-16 h-16 rounded-full mx-auto mb-3 object-cover border-2 border-on-tertiary-container/20" />`
+      : `<div class="w-16 h-16 rounded-full mx-auto mb-3 bg-primary-container flex items-center justify-center text-white font-bold text-lg">${p.name.split(' ').map(n=>n[0]).join('')}</div>`;
+    card.innerHTML += `<p class="text-sm font-bold text-on-surface truncate">${p.name}</p><p class="text-[10px] uppercase text-on-surface-variant tracking-wider">${p.title}</p>`;
+    track.appendChild(card);
+  });
+
+  const maxIndex = Math.max(0, newJoiners.length - CARDS_PER_VIEW);
+  for (let i = 0; i <= maxIndex; i++) {
+    const dot = document.createElement('div');
+    dot.className = `w-1.5 h-1.5 rounded-full transition-all ${i === carouselIndex ? 'bg-on-primary-container w-4' : 'bg-outline-variant'}`;
+    dotsEl.appendChild(dot);
+  }
+
+  const pct = (carouselIndex * 100) / newJoiners.length;
+  track.style.transform = `translateX(-${pct}%)`;
+}
+
+document.getElementById('carousel-prev').addEventListener('click', () => {
+  carouselIndex = Math.max(0, carouselIndex - 1);
+  renderCarousel();
+});
+document.getElementById('carousel-next').addEventListener('click', () => {
+  carouselIndex = Math.min(newJoiners.length - CARDS_PER_VIEW, carouselIndex + 1);
+  renderCarousel();
+});
+
+// ===== ANNOUNCEMENTS =====
+function renderAnnouncements() {
+  const el = document.getElementById('announcements-list');
+  el.innerHTML = announcements.slice(0, 2).map((a, i) => `
+    <div class="flex gap-6 items-start group cursor-pointer announcement-item" onclick="toggleAnnouncement(${i})">
+      <div class="flex-shrink-0 w-16 h-16 bg-surface-container-high rounded-lg flex flex-col items-center justify-center text-on-surface-variant group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+        <span class="text-xs font-bold uppercase">${a.date}</span>
+        <span class="text-2xl font-black">${a.day}</span>
+      </div>
+      <div class="space-y-1 flex-1">
+        <span class="text-[10px] font-bold uppercase tracking-widest ${a.tagColor}">${a.tag}</span>
+        <h4 class="text-lg font-bold text-on-surface group-hover:text-on-primary-container transition-colors">${a.title}</h4>
+        <p class="text-on-surface-variant text-sm line-clamp-2 leading-relaxed announcement-body-${i}">${a.body}</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function toggleAnnouncement(idx) {
+  const body = document.querySelector(`.announcement-body-${idx}`);
+  if (body) body.classList.toggle('line-clamp-2');
+}
+
+// ===== TIMELINE =====
+function renderTimeline() {
+  const el = document.getElementById('timeline-items');
+  el.innerHTML = timelineData.map((t, i) => `
+    <div class="relative flex gap-4">
+      <div class="z-10 w-8 h-8 rounded-full bg-white border-2 ${t.status === 'active' ? 'border-on-tertiary-container relative pulse-ring' : 'border-outline-variant'} flex items-center justify-center shrink-0">
+        <div class="w-2 h-2 rounded-full ${t.status === 'active' ? 'bg-on-tertiary-container' : 'bg-outline-variant'}"></div>
+      </div>
+      <div class="pt-0.5">
+        <p class="text-[10px] font-bold ${t.status === 'active' ? 'text-on-tertiary-container' : 'text-on-surface-variant'} uppercase tracking-tight">${t.label}</p>
+        <h4 class="text-sm font-bold text-on-surface">${t.title}</h4>
+        <p class="text-xs text-on-surface-variant">${t.sub}</p>
+      </div>
+    </div>
+  `).join('');
+
+  // Update date
+  const now = new Date();
+  document.getElementById('timeline-date').textContent = now.toLocaleDateString('en-US', { month: 'short', day: '2-digit' }).toUpperCase();
+}
+
+// ===== GOALS =====
+function renderGoals() {
+  const el = document.getElementById('goals-list');
+  el.innerHTML = goalsData.map(g => `
+    <div>
+      <div class="flex justify-between text-[10px] font-bold uppercase mb-1">
+        <span>${g.label}</span><span>${g.pct}%</span>
+      </div>
+      <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+        <div class="h-full ${g.color} rounded-full progress-bar" style="--target-width: ${g.pct}%"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== EMPLOYEES =====
+function renderEmployees(dept) {
+  currentDept = dept;
+  const filtered = dept === 'all' ? employees : employees.filter(e => e.dept === dept);
+  const grid = document.getElementById('employee-grid');
+  grid.innerHTML = filtered.map(e => `
+    <div class="bg-surface-container-lowest p-5 rounded-xl border border-outline-variant/10 hover:shadow-md transition-all cursor-pointer group" onclick="showToast('${e.name} · ${e.title}')">
+      <div class="flex items-start justify-between mb-3">
+        ${e.img ? `<img src="${e.img}" class="w-12 h-12 rounded-full object-cover border-2 border-outline-variant/20"/>` : `<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-white font-bold">${e.initials}</div>`}
+        <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded ${e.status === 'in-office' ? 'bg-tertiary-fixed text-on-tertiary-fixed' : 'bg-surface-container-high text-on-surface-variant'}">${e.status === 'in-office' ? 'In Office' : 'Remote'}</span>
+      </div>
+      <p class="text-sm font-bold text-on-surface truncate group-hover:text-on-primary-container transition-colors">${e.name}</p>
+      <p class="text-[10px] uppercase tracking-wider text-on-surface-variant mt-0.5">${e.title}</p>
+      <p class="text-[10px] text-outline mt-1">${e.dept}</p>
+    </div>
+  `).join('');
+
+  document.querySelectorAll('.dept-filter').forEach(btn => {
+    const isActive = btn.dataset.dept === dept;
+    btn.className = `dept-filter px-4 py-2 text-xs font-bold rounded-lg uppercase tracking-wide transition-all ${isActive ? 'bg-primary text-white' : 'bg-surface-container-high text-on-surface-variant hover:bg-surface-variant'}`;
+  });
+}
+
+document.querySelectorAll('.dept-filter').forEach(btn => {
+  btn.addEventListener('click', () => renderEmployees(btn.dataset.dept));
+});
+
+// ===== TIMESHEET =====
+function renderTimesheet() {
+  const body = document.getElementById('timesheet-body');
+  body.innerHTML = timesheetRows.map(r => `
+    <tr class="border-b border-outline-variant/10 hover:bg-surface-container-low transition-colors">
+      <td class="px-6 py-4">
+        <p class="text-sm font-semibold">${r.day}</p>
+        <p class="text-[10px] text-on-surface-variant">${r.date}</p>
+      </td>
+      <td class="px-6 py-4 font-mono text-sm">${r.in}</td>
+      <td class="px-6 py-4 font-mono text-sm">${r.out}</td>
+      <td class="px-6 py-4 text-sm text-on-surface-variant">${r.brk}</td>
+      <td class="px-6 py-4 text-right font-mono font-bold text-sm">${r.total !== '—' ? r.total + 'h' : '—'}</td>
+      <td class="px-6 py-4 text-right">
+        <span class="text-[9px] font-bold uppercase tracking-wider px-2 py-1 rounded ${r.status === 'approved' ? 'bg-tertiary-fixed text-on-tertiary-fixed' : r.status === 'active' ? 'bg-on-primary-container/10 text-on-primary-container' : 'bg-surface-container-high text-on-surface-variant'}">${r.status}</span>
+      </td>
+    </tr>
+  `).join('');
+
+  const sched = document.getElementById('full-schedule');
+  sched.innerHTML = weeklySchedule.map(d => `
+    <div class="p-5 hover:bg-surface-container-low transition-colors">
+      <div class="flex items-start gap-4">
+        <div class="w-20 shrink-0">
+          <p class="text-sm font-bold">${d.day}</p>
+          <p class="text-[10px] text-on-surface-variant">${d.date}</p>
+        </div>
+        <div class="space-y-1 flex-1">
+          ${d.events.map(ev => `<p class="text-sm text-on-surface-variant">${ev}</p>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ===== DOCUMENTS =====
+function renderDocuments(filter = '') {
+  const grid = document.getElementById('doc-categories');
+  grid.innerHTML = documents.map(cat => {
+    const filteredFiles = filter ? cat.files.filter(f => f.toLowerCase().includes(filter.toLowerCase())) : cat.files;
+    if (filter && filteredFiles.length === 0) return '';
+    return `
+      <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 overflow-hidden">
+        <div class="p-5 border-b border-outline-variant/10 flex items-center gap-3">
+          <span class="material-symbols-outlined ${cat.color}">${cat.icon}</span>
+          <h4 class="font-bold text-sm">${cat.category}</h4>
+        </div>
+        <div class="p-2">
+          ${filteredFiles.map(f => `
+            <button onclick="showToast('Opening: ${f}')" class="w-full text-left px-3 py-2.5 text-sm text-on-surface hover:bg-surface-container-low rounded-lg flex items-center gap-2 transition-colors group">
+              <span class="material-symbols-outlined text-[16px] text-on-surface-variant group-hover:text-on-primary-container transition-colors">article</span>
+              ${f}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function filterDocs(val) { renderDocuments(val); }
+
+// ===== COMMUNITY =====
+function renderCommunity() {
+  const feed = document.getElementById('community-feed');
+  feed.innerHTML = communityPosts.map((p, i) => `
+    <div class="bg-surface-container-lowest rounded-xl border border-outline-variant/10 p-6 space-y-4">
+      <div class="flex items-start justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white font-bold text-sm">${p.initials}</div>
+          <div>
+            <p class="text-sm font-bold">${p.author}</p>
+            <p class="text-[10px] text-on-surface-variant uppercase tracking-wider">${p.role} · ${p.date}</p>
+          </div>
+        </div>
+        <span class="text-[10px] font-bold uppercase tracking-widest ${p.tagColor}">${p.tag}</span>
+      </div>
+      <div>
+        <h4 class="font-bold text-on-surface mb-1">${p.title}</h4>
+        <p class="text-sm text-on-surface-variant leading-relaxed">${p.body}</p>
+      </div>
+      <div class="flex items-center gap-4 pt-2 border-t border-outline-variant/10">
+        <button onclick="likePost(${i}, this)" class="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-on-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[16px]">favorite_border</span>
+          <span class="post-like-count">${postLikes[i]}</span>
+        </button>
+        <button onclick="showToast('Comments coming soon.')" class="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-on-primary-container transition-colors">
+          <span class="material-symbols-outlined text-[16px]">chat_bubble_outline</span>
+          ${p.comments}
+        </button>
+        <button onclick="showToast('Link copied to clipboard.')" class="flex items-center gap-1.5 text-xs text-on-surface-variant hover:text-on-primary-container transition-colors ml-auto">
+          <span class="material-symbols-outlined text-[16px]">share</span>
+          Share
+        </button>
+      </div>
+    </div>
+  `).join('');
+
+  const chList = document.getElementById('channels-list');
+  chList.innerHTML = channels.map(ch => `
+    <button onclick="showToast('#${ch.name} channel')" class="w-full flex items-center gap-3 px-3 py-2 rounded-lg hover:bg-surface-container-low text-left transition-colors">
+      <span class="material-symbols-outlined text-[16px] text-on-surface-variant">${ch.icon}</span>
+      <span class="text-sm font-medium flex-1">#${ch.name}</span>
+      ${ch.unread > 0 ? `<span class="w-5 h-5 rounded-full bg-on-primary-container text-white text-[10px] font-bold flex items-center justify-center">${ch.unread}</span>` : ''}
+    </button>
+  `).join('');
+}
+
+function likePost(i, btn) {
+  postLikes[i]++;
+  btn.querySelector('.post-like-count').textContent = postLikes[i];
+  btn.querySelector('.material-symbols-outlined').textContent = 'favorite';
+  btn.querySelector('.material-symbols-outlined').style.color = '#ba1a1a';
+  btn.disabled = true;
+}
+
+// ===== GLOBAL SEARCH =====
+const searchIndex = [
+  ...announcements.map(a => ({ text: a.title, sub: a.tag, action: () => switchPage('community') })),
+  ...employees.map(e => ({ text: e.name, sub: e.title + ' · ' + e.dept, action: () => switchPage('employees') })),
+  ...documents.flatMap(cat => cat.files.map(f => ({ text: f, sub: cat.category, action: () => switchPage('documents') }))),
+  { text: 'Time & Attendance', sub: 'Track your hours', action: () => switchPage('time') },
+  { text: 'PTO Balance', sub: '12 days remaining', action: () => openModal('modal-pto') },
+  { text: 'Enter Timecard', sub: 'Log today\'s hours', action: () => openModal('modal-timecard') },
+];
+
+document.getElementById('global-search').addEventListener('input', function() {
+  const q = this.value.trim().toLowerCase();
+  const resultsEl = document.getElementById('search-results');
+  const listEl = document.getElementById('search-results-list');
+  if (!q) { resultsEl.classList.remove('open'); return; }
+  const matches = searchIndex.filter(item => item.text.toLowerCase().includes(q)).slice(0, 6);
+  if (matches.length === 0) { resultsEl.classList.remove('open'); return; }
+  listEl.innerHTML = matches.map((m, i) => `
+    <button class="w-full px-4 py-2.5 hover:bg-surface-container-low text-left flex items-center gap-3 transition-colors" onclick="searchSelect(${i})">
+      <span class="material-symbols-outlined text-[16px] text-on-surface-variant">search</span>
+      <div>
+        <p class="text-sm font-medium text-on-surface">${m.text}</p>
+        <p class="text-[10px] text-on-surface-variant">${m.sub}</p>
+      </div>
+    </button>
+  `).join('');
+  // Store matches for onclick
+  window._searchMatches = matches;
+  resultsEl.classList.add('open');
+});
+
+function searchSelect(i) {
+  if (window._searchMatches && window._searchMatches[i]) {
+    window._searchMatches[i].action();
+    document.getElementById('global-search').value = '';
+    document.getElementById('search-results').classList.remove('open');
+  }
+}
+
+// ===== DARK MODE =====
+function toggleDarkMode() {
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  const knob = document.getElementById('dark-toggle-knob');
+  const btn = document.getElementById('dark-mode-toggle');
+  knob.classList.toggle('translate-x-6', isDark);
+  btn.classList.toggle('bg-on-tertiary-container', isDark);
+  btn.classList.toggle('bg-surface-container-high', !isDark);
+  showToast(isDark ? 'Dark mode enabled.' : 'Light mode enabled.');
+}
+
+// ===== DATE =====
+function updateDate() {
+  const now = new Date();
+  const opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+  const el = document.getElementById('today-date');
+  if (el) el.textContent = now.toLocaleDateString('en-US', opts);
+}
+
+// ===== INIT =====
+function init() {
+  updateDate();
+  renderAnnouncements();
+  renderCarousel();
+  renderTimeline();
+  renderGoals();
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

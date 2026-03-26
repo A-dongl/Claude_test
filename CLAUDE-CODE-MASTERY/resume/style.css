@@ -1,0 +1,273 @@
+/* ===================================
+   커스텀 스타일 (Tailwind 보완용)
+   =================================== */
+
+/* ----- 폰트 기본 설정 ----- */
+body {
+  font-family: 'Inter', 'Noto Sans KR', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ----- 스크롤바 커스텀 ----- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #3b82f6;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background-color: #2563eb;
+}
+
+/* ----- 섹션 공통 타이틀 ----- */
+.section-title {
+  @apply text-3xl sm:text-4xl font-bold text-center;
+}
+.section-title::after {
+  content: '';
+  display: block;
+  width: 48px;
+  height: 4px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 9999px;
+  margin: 12px auto 0;
+}
+
+.section-subtitle {
+  @apply text-center text-gray-500 dark:text-gray-400 mt-3 text-base sm:text-lg;
+}
+
+/* ----- 네비게이션 링크 ----- */
+.nav-link {
+  @apply text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors relative;
+}
+.nav-link.active {
+  @apply text-primary-600 dark:text-primary-400 font-semibold;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #3b82f6;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+.nav-link.active::after,
+.nav-link:hover::after {
+  width: 100%;
+}
+
+.mobile-nav-link {
+  @apply block py-2 text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400 transition-colors border-b border-gray-100 dark:border-gray-800;
+}
+.mobile-nav-link.active {
+  @apply text-primary-600 dark:text-primary-400 font-semibold;
+}
+
+/* ----- SNS 아이콘 버튼 (히어로) ----- */
+.sns-icon-btn {
+  @apply w-10 h-10 flex items-center justify-center rounded-full
+         bg-gray-100 dark:bg-gray-800
+         text-gray-600 dark:text-gray-300
+         hover:bg-primary-100 dark:hover:bg-primary-900/40
+         hover:text-primary-600 dark:hover:text-primary-400
+         transition-all duration-200 text-base;
+}
+
+/* ----- About 섹션 정보 칩 ----- */
+.info-chip {
+  @apply flex items-center text-sm text-gray-600 dark:text-gray-400
+         bg-gray-100 dark:bg-gray-800 rounded-lg px-3 py-2;
+}
+
+/* ----- 기술 프로그레스 바 ----- */
+.skill-bar-track {
+  @apply w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-full overflow-hidden;
+}
+.skill-bar-fill {
+  height: 100%;
+  width: 0%;                          /* JS로 data-width 값으로 채워짐 */
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  border-radius: 9999px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ----- 기술 뱃지 ----- */
+.tech-badge {
+  @apply inline-flex items-center px-3 py-1.5 rounded-lg text-sm font-medium
+         bg-gray-100 dark:bg-gray-800
+         text-gray-700 dark:text-gray-300
+         hover:bg-primary-50 dark:hover:bg-primary-900/30
+         hover:text-primary-700 dark:hover:text-primary-300
+         transition-colors cursor-default;
+}
+
+/* ----- 태그 (경력/프로젝트) ----- */
+.tag {
+  @apply inline-block px-2.5 py-0.5 text-xs font-medium rounded-full
+         bg-primary-100 dark:bg-primary-900/40
+         text-primary-700 dark:text-primary-300;
+}
+.tag-sm {
+  @apply inline-block px-2 py-0.5 text-xs font-medium rounded-md
+         bg-gray-100 dark:bg-gray-800
+         text-gray-600 dark:text-gray-400;
+}
+
+/* ----- 타임라인 (경력) ----- */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(to bottom, #3b82f6, #8b5cf6, transparent);
+  border-radius: 9999px;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -2.5rem;
+  top: 1.25rem;
+  width: 12px;
+  height: 12px;
+  background: #3b82f6;
+  border: 3px solid white;
+  border-radius: 9999px;
+  box-shadow: 0 0 0 3px #bfdbfe;
+  z-index: 1;
+}
+.dark .timeline-dot {
+  border-color: #030712;
+  box-shadow: 0 0 0 3px #1e3a8a;
+}
+
+.timeline-card {
+  @apply bg-white dark:bg-gray-800 rounded-2xl p-5 sm:p-6
+         shadow-sm hover:shadow-md
+         border border-gray-100 dark:border-gray-700
+         transition-shadow duration-200;
+}
+
+/* ----- 프로젝트 카드 ----- */
+.project-card {
+  @apply bg-white dark:bg-gray-800 rounded-2xl overflow-hidden
+         border border-gray-100 dark:border-gray-700
+         shadow-sm hover:shadow-xl hover:-translate-y-1
+         transition-all duration-300;
+}
+
+.project-thumb {
+  @apply w-full h-44 flex items-center justify-center;
+}
+
+.project-link {
+  @apply inline-flex items-center text-xs font-medium text-gray-600 dark:text-gray-400
+         hover:text-primary-600 dark:hover:text-primary-400
+         border border-gray-200 dark:border-gray-600
+         hover:border-primary-400
+         px-3 py-1.5 rounded-lg transition-colors;
+}
+.project-link-demo {
+  @apply inline-flex items-center text-xs font-medium text-white
+         bg-primary-600 hover:bg-primary-700
+         px-3 py-1.5 rounded-lg transition-colors;
+}
+
+/* ----- 학력 카드 ----- */
+.edu-card {
+  @apply bg-white dark:bg-gray-800 rounded-2xl p-6
+         border border-gray-100 dark:border-gray-700
+         shadow-sm hover:shadow-md transition-shadow duration-200;
+}
+
+/* ----- 연락처 카드 ----- */
+.contact-card {
+  @apply flex flex-col items-center justify-center gap-1 p-4 rounded-2xl
+         bg-gray-50 dark:bg-gray-900
+         border border-gray-200 dark:border-gray-700
+         hover:border-primary-400 dark:hover:border-primary-500
+         hover:bg-primary-50 dark:hover:bg-primary-900/20
+         transition-all duration-200 cursor-pointer;
+}
+
+/* ----- 폼 요소 ----- */
+.form-label {
+  @apply block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1.5;
+}
+.form-input {
+  @apply w-full px-4 py-2.5 rounded-xl text-sm
+         bg-white dark:bg-gray-800
+         border border-gray-300 dark:border-gray-600
+         focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent
+         placeholder-gray-400 dark:placeholder-gray-500
+         text-gray-800 dark:text-gray-100
+         transition-colors;
+}
+
+/* ----- 푸터 SNS 링크 ----- */
+.footer-sns {
+  @apply w-8 h-8 flex items-center justify-center rounded-full
+         text-gray-500 dark:text-gray-400
+         hover:text-primary-600 dark:hover:text-primary-400
+         hover:bg-gray-100 dark:hover:bg-gray-800
+         transition-all text-sm;
+}
+
+/* ----- 페이드인 애니메이션 (키프레임) ----- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ----- 스크롤 진입 시 reveal 애니메이션 ----- */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ----- 선택 색상 ----- */
+::selection {
+  background-color: #bfdbfe;
+  color: #1e3a8a;
+}
+.dark ::selection {
+  background-color: #1e40af;
+  color: #dbeafe;
+}

@@ -1,0 +1,133 @@
+/* 기본 폰트 */
+body {
+  font-family: 'Inter', 'Noto Sans KR', sans-serif;
+}
+
+/* 스크롤바 커스터마이징 */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+.dark ::-webkit-scrollbar-thumb { background: #475569; }
+
+/* ── 필터 탭 ── */
+.filter-tab {
+  color: #6b7280;
+}
+.dark .filter-tab {
+  color: #9ca3af;
+}
+.filter-tab.active {
+  background: white;
+  color: #3b82f6;
+  font-weight: 600;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+.dark .filter-tab.active {
+  background: #1f2937;
+  color: #60a5fa;
+}
+
+/* ── 할 일 항목 ── */
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.dark .todo-item {
+  background: #1f2937;
+  border-color: #374151;
+}
+.todo-item:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 완료 상태 */
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: #9ca3af;
+}
+.dark .todo-item.completed .todo-text {
+  color: #6b7280;
+}
+
+/* 체크박스 커스터마이징 */
+.todo-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+  position: relative;
+}
+.dark .todo-checkbox {
+  border-color: #4b5563;
+}
+.todo-checkbox:checked {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  border-color: transparent;
+}
+.todo-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 6px;
+  height: 10px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* 삭제 버튼 */
+.todo-delete {
+  margin-left: auto;
+  min-width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #9ca3af;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s, background 0.2s;
+}
+.todo-item:hover .todo-delete {
+  opacity: 1;
+}
+.todo-delete:hover {
+  color: #ef4444;
+  background: #fee2e2;
+}
+.dark .todo-delete:hover {
+  background: #450a0a;
+}
+
+/* ── 애니메이션 ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(20px); }
+}
+
+.todo-item {
+  animation: fadeInUp 0.2s ease forwards;
+}
+.todo-item.removing {
+  animation: fadeOut 0.2s ease forwards;
+}

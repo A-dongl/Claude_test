@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: { DEFAULT: '#3b82f6', dark: '#2563eb' },
+            accent:  { DEFAULT: '#8b5cf6', dark: '#7c3aed' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen bg-gray-50 dark:bg-gray-900 font-sans transition-colors duration-300">
+
+  <!-- 헤더 -->
+  <header class="sticky top-0 z-10 bg-white/80 dark:bg-gray-800/80 backdrop-blur border-b border-gray-200 dark:border-gray-700">
+    <div class="max-w-xl mx-auto px-4 py-4 flex items-center justify-between">
+      <h1 class="text-xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+        <i class="fa-solid fa-check-double mr-2"></i>Todo App
+      </h1>
+      <!-- 다크모드 토글 -->
+      <button id="theme-toggle" class="w-9 h-9 flex items-center justify-center rounded-full bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-gray-600 transition-colors" aria-label="다크모드 토글">
+        <i id="theme-icon" class="fa-solid fa-moon"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-xl mx-auto px-4 py-8">
+
+    <!-- 입력 영역 -->
+    <div class="flex gap-2 mb-6">
+      <input
+        id="todo-input"
+        type="text"
+        placeholder="새 할 일을 입력하세요..."
+        maxlength="100"
+        class="flex-1 px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-800 text-gray-800 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-primary transition"
+      />
+      <button
+        id="add-btn"
+        class="px-5 py-3 rounded-xl bg-gradient-to-r from-primary to-accent text-white font-semibold hover:opacity-90 active:scale-95 transition-all"
+      >
+        추가
+      </button>
+    </div>
+
+    <!-- 필터 탭 -->
+    <div class="flex gap-1 mb-4 bg-gray-100 dark:bg-gray-800 rounded-xl p-1">
+      <button data-filter="all"       class="filter-tab active flex-1 py-2 rounded-lg text-sm font-medium transition-all">전체</button>
+      <button data-filter="active"    class="filter-tab flex-1 py-2 rounded-lg text-sm font-medium transition-all">진행 중</button>
+      <button data-filter="completed" class="filter-tab flex-1 py-2 rounded-lg text-sm font-medium transition-all">완료</button>
+    </div>
+
+    <!-- 할 일 목록 -->
+    <ul id="todo-list" class="space-y-2"></ul>
+
+    <!-- 빈 상태 메시지 -->
+    <div id="empty-state" class="hidden text-center py-16 text-gray-400 dark:text-gray-500">
+      <i class="fa-regular fa-clipboard text-5xl mb-3"></i>
+      <p class="text-sm">할 일이 없습니다.</p>
+    </div>
+
+    <!-- 푸터 카운터 -->
+    <div id="footer-info" class="mt-6 flex items-center justify-between text-xs text-gray-400 dark:text-gray-500 hidden">
+      <span id="remaining-count"></span>
+      <button id="clear-completed" class="hover:text-red-400 transition-colors">완료 항목 삭제</button>
+    </div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
